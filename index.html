@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西方美术通史 · 识图复习</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f5efe3;
+    --card:#fffdf7;
+    --ink:#2f2a23;
+    --muted:#8a806f;
+    --line:#e6dcc7;
+    --bronze:#8c6a3f;
+    --bronze-d:#75552f;
+    --green:#3f7d4f;
+    --green-bg:#e8f2ea;
+    --red:#b5543f;
+    --red-bg:#f8e9e4;
+    --amber:#b58a3a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+
+  header{text-align:center;padding:8px 0 4px}
+  header h1{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    font-size:28px;letter-spacing:2px;margin:0 0 6px;color:#3a3328;
+  }
+  header .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+
+  .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-size:13px;color:#5c5343;
+  }
+  .chip b{color:var(--bronze);font-weight:700}
+  .chip .k{color:var(--green)}
+  .chip .d{color:var(--red)}
+
+  .bar{height:8px;background:#e9dfc9;border-radius:99px;overflow:hidden;margin:10px auto 4px;max-width:560px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bronze),#c09a5e);transition:width .3s}
+  .pct{text-align:center;font-size:12px;color:var(--muted);margin-bottom:16px}
+
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;
+    margin:6px 0 18px;
+  }
+  .seg{display:inline-flex;background:#ece3d0;border-radius:10px;padding:3px;gap:2px}
+  .seg button{
+    border:none;background:transparent;cursor:pointer;font-size:13px;color:#6b5f4b;
+    padding:7px 14px;border-radius:8px;font-family:inherit;transition:.15s;
+  }
+  .seg button:hover{color:var(--bronze-d)}
+  .seg button.on{background:#fffdf7;color:var(--bronze-d);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .search input{
+    border:1px solid var(--line);border-radius:10px;background:var(--card);
+    padding:8px 12px;font-size:13px;font-family:inherit;width:170px;outline:none;color:var(--ink);
+  }
+  .search input:focus{border-color:var(--bronze)}
+  .ghost{
+    border:1px solid var(--line);background:var(--card);color:#8a6a45;cursor:pointer;
+    border-radius:10px;padding:7px 13px;font-size:13px;font-family:inherit;transition:.15s;
+  }
+  .ghost:hover{border-color:var(--bronze);color:var(--bronze-d)}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:0 6px 24px rgba(90,70,40,.07);
+  }
+  .img-wrap{
+    background:#191613;min-height:320px;display:flex;align-items:center;justify-content:center;
+    position:relative;cursor:zoom-in;
+  }
+  .img-wrap img{
+    max-width:100%;max-height:62vh;display:block;object-fit:contain;
+  }
+  .img-wrap .img-err{color:#d9c9a8;font-size:14px;padding:40px 20px;text-align:center}
+  .img-wrap .peek{
+    position:absolute;right:12px;top:12px;font-size:12px;color:#d9c9a8;background:rgba(0,0,0,.35);
+    padding:4px 10px;border-radius:999px;letter-spacing:1px;
+  }
+
+  .answer{
+    padding:18px 20px 20px;text-align:center;border-top:1px solid var(--line);
+  }
+  .answer .qa{color:var(--muted);font-size:13px;margin-bottom:12px;min-height:18px}
+  .answer .hidden-row{min-height:44px;display:flex;align-items:center;justify-content:center}
+  .reveal{
+    border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;
+    color:#fff;background:linear-gradient(135deg,var(--bronze),#a87f4a);
+    padding:11px 30px;border-radius:12px;letter-spacing:2px;box-shadow:0 4px 14px rgba(140,106,63,.3);
+    transition:.15s;
+  }
+  .reveal:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(140,106,63,.4)}
+  .answer .author{
+    font-family:"Noto Serif SC","Songti SC",serif;font-size:16px;color:#7c6a4d;margin-bottom:4px;
+  }
+  .answer .title{
+    font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;font-weight:900;
+    color:#3a3328;letter-spacing:1px;line-height:1.3;margin-bottom:14px;
+  }
+  .grade{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .grade button{
+    border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+    padding:10px 26px;border-radius:12px;transition:.15s;
+  }
+  .g-know{background:var(--green-bg);color:var(--green);border:1px solid #cfe2d3}
+  .g-know:hover,.g-know.active{background:var(--green);color:#fff}
+  .g-dunno{background:var(--red-bg);color:var(--red);border:1px solid #ecd1c9}
+  .g-dunno:hover,.g-dunno.active{background:var(--red);color:#fff}
+
+  .nav{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:16px}
+  .nav button{
+    border:1px solid var(--line);background:var(--card);color:#6b5f4b;cursor:pointer;
+    border-radius:12px;padding:10px 20px;font-size:14px;font-family:inherit;transition:.15s;
+  }
+  .nav button:hover{border-color:var(--bronze);color:var(--bronze-d)}
+  .nav .counter{font-size:13px;color:var(--muted);min-width:120px;text-align:center}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+  .gcard{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    cursor:pointer;transition:.15s;position:relative;
+  }
+  .gcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(90,70,40,.12)}
+  .gimg{background:#191613;height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .gimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .gmeta{padding:9px 11px 11px}
+  .gmeta .gtitle{font-size:14px;font-weight:600;color:#3a3328;line-height:1.35}
+  .gmeta .gauthor{font-size:12px;color:var(--muted);margin-top:2px}
+  .badge{
+    position:absolute;top:8px;right:8px;font-size:11px;padding:2px 9px;border-radius:999px;
+    background:rgba(255,255,255,.92);color:#9a8d78;
+  }
+  .badge.b-know{background:#e6f3e9;color:var(--green)}
+  .badge.b-dunno{background:#fbe9e4;color:var(--red)}
+
+  .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
+  footer{
+    text-align:center;color:var(--muted);font-size:12px;margin-top:28px;line-height:1.8;
+  }
+  footer kbd{
+    background:#ece3d0;border:1px solid #dccfb4;border-radius:5px;padding:1px 6px;
+    font-family:inherit;font-size:11px;
+  }
+  @media(max-width:560px){
+    header h1{font-size:22px}
+    .answer .title{font-size:24px}
+    .img-wrap{min-height:220px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>西方美术通史 · 识图复习</h1>
+    <p class="sub">看画，回忆作者与画名，再点开核对</p>
+    <div class="stats">
+      <span class="chip">共 <b id="totalCount">0</b> 幅</span>
+      <span class="chip">会了 <b class="k" id="statKnow">0</b></span>
+      <span class="chip">不会 <b class="d" id="statDunno">0</b></span>
+    </div>
+    <div class="bar"><i id="progressFill"></i></div>
+    <div class="pct" id="progressPct">0% 已掌握</div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="seg" id="viewSeg">
+      <button data-view="quiz" class="on">答题</button>
+      <button data-view="gallery">图库</button>
+    </div>
+    <div class="seg" id="modeSeg">
+      <button data-mode="seq" class="on">顺序</button>
+      <button data-mode="random">随机</button>
+    </div>
+    <div class="seg" id="filterSeg">
+      <button data-filter="all" class="on">全部</button>
+      <button data-filter="todo">未掌握</button>
+      <button data-filter="done">已掌握</button>
+    </div>
+    <div class="search"><input id="searchInput" type="text" placeholder="搜索作者 / 画名"></div>
+    <button class="ghost" id="resetBtn">重置进度</button>
+  </nav>
+
+  <main id="quizView">
+    <div class="card">
+      <div class="img-wrap" id="imgWrap">
+        <span class="peek">点击看图可显答案</span>
+        <img id="quizImg" alt="画作">
+      </div>
+      <div class="answer">
+        <div id="answerHidden">
+          <div class="qa">这是一幅什么画？由谁所作？</div>
+          <div class="hidden-row"><button class="reveal" id="revealBtn">显示答案</button></div>
+        </div>
+        <div id="answerShown" hidden>
+          <div class="author" id="answerAuthor"></div>
+          <div class="title" id="answerTitle"></div>
+          <div class="grade">
+            <button class="g-know" id="gradeKnow">会了 ✓</button>
+            <button class="g-dunno" id="gradeDunno">不会 ✗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button id="prevBtn">← 上一张</button>
+      <span class="counter" id="counter">—</span>
+      <button id="nextBtn">下一张 →</button>
+    </div>
+  </main>
+
+  <main id="galleryView" hidden>
+    <div class="grid" id="galleryGrid"></div>
+  </main>
+
+  <footer>
+    快捷键：<kbd>←</kbd> <kbd>→</kbd> 切换 · <kbd>空格</kbd> 显示答案 · <kbd>1</kbd> 会了 · <kbd>2</kbd> 不会<br>
+    进度会自动保存在本浏览器中；请把本文件与「画」文件夹放在同一目录下使用。
+  </footer>
+</div>
+
+<script>
+/* ================= 数据：来自「画」文件夹的文件名 ================= */
+const FILES = [
+"安布罗乔·洛伦采蒂《治世之城》.png",
+"安布罗乔·洛伦采蒂《治世之野》.png",
+"安德烈·卡斯塔尼诺《最后的晚餐》.png",
+"安德烈·皮萨诺《耶稣受洗（南门）》.png",
+"安德烈·韦罗基奥《大卫》.png",
+"安德烈·韦罗基奥《基督受洗》.png",
+"安吉利科修士《受胎告知》.png",
+"安吉利科修士《受胎告知》(1).png",
+"贝尼尼《大卫》.png",
+"波提切利《春》.png",
+"波提切利《三博士朝圣》.png",
+"波提切利《维纳斯的诞生》.png",
+"布隆齐诺《维纳斯、丘比特、愚蠢与时间》.png",
+"布鲁内莱斯基 佛罗伦萨主教堂（圣母百花大教堂）穹顶.png",
+"布鲁内莱斯基《以撒的献祭》.png",
+"达芬奇、安布罗桥·德·普雷迪斯《岩间圣母》.png",
+"达芬奇《蒙娜丽莎》.png",
+"达芬奇《圣母子与圣安妮》.png",
+"达芬奇《施洗者圣约翰》.png",
+"达芬奇《岩间圣母》.png",
+"达芬奇《最后的晚餐》.png",
+"丁托列托《迦南的婚礼》.png",
+"丁托列托《天堂之歌》.png",
+"丁托列托《最后的晚餐》.png",
+"杜乔《马塞塔祭坛画》.png",
+"杜乔《马塞塔祭坛画》（1）.png",
+"杜乔《马塞塔祭坛画》（2）.png",
+"多梅尼科·吉兰达约《祖孙像》.png",
+"多纳泰罗《大卫》.png",
+"吉伯尔蒂《天堂之门》.png",
+"吉伯尔蒂《以撒的献祭》.png",
+"柯勒乔《基督诞生》.png",
+"柯勒乔《圣母升天》.png",
+"拉斐尔《基督变容》.png",
+"拉斐尔《圣凯瑟琳》.png",
+"拉斐尔《西斯廷圣母》.png",
+"拉斐尔《雅典学院》.png",
+"拉斐尔《自画像》.png",
+"利皮修士《圣母子》.png",
+"利皮修士《圣母子》（1）.png",
+"马尔蒂尼《受胎告知》.png",
+"马萨乔《纳税钱》.png",
+"马萨乔《圣三位一体》.png",
+"米开朗基罗《哀悼基督》.png",
+"米开朗基罗《创造亚当》.png",
+"米开朗基罗《大卫》.png",
+"米开朗基罗《摩西》.png",
+"米开朗基罗《圣约翰》.png",
+"米开朗基罗《最后的审判》.png",
+"帕米贾尼诺《长颈圣母》.png",
+"帕米贾尼诺《自画像》.png",
+"蓬托尔莫《下十字架》.png",
+"皮耶罗·德拉·弗朗西斯卡《基督受洗》.png",
+"皮耶罗·德拉·弗朗西斯卡《蒙特费尔特罗祭坛画》.png",
+"乔尔乔内、提香《田园合奏》.png",
+"乔尔乔内《扮成大卫的自画像》.png",
+"乔尔乔内《暴风雨》.png",
+"乔尔乔内《沉睡的维纳斯》.png",
+"乔托《哀悼基督》.png",
+"乔托《末日审判》.png",
+"乔托《圣方济各喂小鸟》.png",
+"乔托《耶稣进入耶路撒冷》.png",
+"乔托《犹大的背叛》.png",
+"乔瓦尼·贝利尼、提香《众神的盛宴》.png",
+"乔瓦尼·贝利尼《圣约伯祭坛画》.png",
+"乔瓦尼·贝利尼《圣扎卡里亚祭坛画》.png",
+"提香《安德里亚的酒神》.png",
+"提香《佩萨罗家族的圣母》.png",
+"提香《圣母升天》.png",
+"提香《乌尔比诺的维纳斯》.png",
+"提香《自画像》.png",
+"提香《自画像》（1）.png",
+"委罗内塞《迦南的婚礼》.png",
+"委罗内塞《利未家的宴饮》.png",
+"真蒂莱·贝利尼《真十字架的游行》.png"
+];
+
+/* ================= 工具函数 ================= */
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function parseName(file){
+  let name = file.replace(/\.(png|jpe?g|webp|gif|bmp|avif)$/i,'').trim();
+  // 去掉文件名末尾的重复标记，如 （1）(1)（2）
+  name = name.replace(/[（(]\s*\d+\s*[）)]\s*$/,'').trim();
+  const m = name.match(/^(.*?)《(.*)》$/);
+  if(m && m[1].trim()) return {author:m[1].trim(), title:m[2].trim()};
+  const sp = name.indexOf(' ');
+  if(sp > 0) return {author:name.slice(0,sp).trim(), title:name.slice(sp+1).trim()};
+  return {author:'', title:name};
+}
+function imgSrc(it){ return '画/' + encodeURIComponent(it.file); }
+
+/* ================= 状态 ================= */
+const STORAGE_KEY = 'art_review_status_v1';
+function loadStatus(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return {};
+}
+let status = loadStatus();
+function saveStatus(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(status)); }catch(e){} }
+
+let mode = 'seq';
+let filter = 'all';
+let query = '';
+let view = 'quiz';
+let order = [];
+let idx = -1;
+let revealed = false;
+
+const items = FILES.map(f => {
+  const p = parseName(f);
+  return { file:f, author:p.author, title:p.title, key:f };
+});
+
+/* ================= 池与顺序 ================= */
+function currentPool(){
+  return items.filter(it => {
+    if(filter === 'todo') return status[it.key] !== 'know';
+    if(filter === 'done') return status[it.key] === 'know';
+    return true;
+  }).filter(it => {
+    if(!query) return true;
+    const q = query.trim().toLowerCase();
+    return (it.author + it.title).toLowerCase().indexOf(q) !== -1;
+  });
+}
+function buildOrder(){
+  const indices = currentPool().map(it => items.indexOf(it));
+  order = (mode === 'random') ? shuffle(indices) : indices;
+  if(order.length) idx = Math.min(Math.max(idx,0), order.length-1); else idx = -1;
+}
+function currentItem(){
+  return (order.length && idx >= 0 && idx < order.length) ? items[order[idx]] : null;
+}
+
+/* ================= 渲染 ================= */
+function render(){
+  const it = currentItem();
+
+  let know=0, dunno=0;
+  items.forEach(x => { if(status[x.key]==='know') know++; else if(status[x.key]==='dunno') dunno++; });
+  el('totalCount').textContent = items.length;
+  el('statKnow').textContent = know;
+  el('statDunno').textContent = dunno;
+  const pct = items.length ? Math.round(know/items.length*100) : 0;
+  el('progressFill').style.width = pct + '%';
+  el('progressPct').textContent = pct + '% 已掌握';
+
+  el('counter').textContent = order.length ? ('第 ' + (idx+1) + ' / ' + order.length + ' 幅') : '无符合条件的作品';
+
+  const img = el('quizImg');
+  const hidden = el('answerHidden');
+  const shown = el('answerShown');
+
+  if(!it){
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    hidden.hidden = false; shown.hidden = true;
+    return;
+  }
+  img.style.display = '';
+  img.src = imgSrc(it);
+  img.alt = '画作图片';
+
+  if(revealed){
+    hidden.hidden = true; shown.hidden = false;
+    el('answerAuthor').textContent = it.author;
+    el('answerTitle').textContent = '《' + it.title + '》';
+  } else {
+    hidden.hidden = false; shown.hidden = true;
+  }
+  const st = status[it.key];
+  el('gradeKnow').classList.toggle('active', st === 'know');
+  el('gradeDunno').classList.toggle('active', st === 'dunno');
+
+  if(view === 'gallery') renderGallery();
+}
+function renderGallery(){
+  const grid = el('galleryGrid');
+  const pool = currentPool();
+  grid.innerHTML = '';
+  if(!pool.length){
+    grid.innerHTML = '<div class="empty">没有符合条件的作品</div>';
+    return;
+  }
+  pool.forEach(it => {
+    const st = status[it.key];
+    const card = document.createElement('div');
+    card.className = 'gcard';
+    card.innerHTML =
+      '<div class="gimg"><img loading="lazy" src="' + imgSrc(it) + '" alt="' + esc(it.title) + '"></div>' +
+      '<div class="gmeta"><div class="gtitle">' + esc(it.title) + '</div>' +
+      '<div class="gauthor">' + esc(it.author) + '</div></div>' +
+      '<span class="badge ' + (st==='know'?'b-know':st==='dunno'?'b-dunno':'') + '">' +
+      (st==='know'?'会了':st==='dunno'?'不会':'未标记') + '</span>';
+    card.addEventListener('click', () => jumpTo(it));
+    grid.appendChild(card);
+  });
+}
+
+/* ================= 交互 ================= */
+function goNext(){ if(!order.length) return; revealed=false; idx=(idx+1)%order.length; render(); }
+function goPrev(){ if(!order.length) return; revealed=false; idx=(idx-1+order.length)%order.length; render(); }
+function reveal(){ if(currentItem()){ revealed=true; render(); } }
+function grade(v){
+  const it = currentItem(); if(!it) return;
+  status[it.key] = v; saveStatus();
+  revealed = false;
+  if(order.length){ idx = (idx+1) % order.length; }
+  render();
+}
+function jumpTo(it){
+  let pool = currentPool();
+  if(pool.indexOf(it) === -1){ filter='all'; query=''; el('searchInput').value=''; syncFilterUI(); }
+  buildOrder();
+  const pos = order.indexOf(items.indexOf(it));
+  idx = pos >= 0 ? pos : 0;
+  revealed = false;
+  switchView('quiz');
+  render();
+}
+function resetProgress(){
+  if(confirm('确定清空所有复习进度（会了/不会标记）吗？')){
+    status = {}; saveStatus(); render();
+  }
+}
+function switchView(v){
+  view = v;
+  el('quizView').hidden = (v !== 'quiz');
+  el('galleryView').hidden = (v !== 'gallery');
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  if(v === 'gallery') renderGallery();
+}
+function syncFilterUI(){
+  document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b.dataset.filter === filter));
+  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+}
+
+/* ================= 事件绑定 ================= */
+el('revealBtn').addEventListener('click', reveal);
+el('imgWrap').addEventListener('click', reveal);
+el('prevBtn').addEventListener('click', goPrev);
+el('nextBtn').addEventListener('click', goNext);
+el('gradeKnow').addEventListener('click', () => grade('know'));
+el('gradeDunno').addEventListener('click', () => grade('dunno'));
+el('resetBtn').addEventListener('click', resetProgress);
+
+el('searchInput').addEventListener('input', e => {
+  query = e.target.value; idx = 0; buildOrder(); render();
+});
+
+document.querySelectorAll('#modeSeg button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; idx = 0; syncFilterUI(); buildOrder(); render();
+}));
+document.querySelectorAll('#filterSeg button').forEach(b => b.addEventListener('click', () => {
+  filter = b.dataset.filter; idx = 0; syncFilterUI(); buildOrder(); render();
+}));
+document.querySelectorAll('#viewSeg button').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+el('quizImg').addEventListener('error', function(){
+  const it = currentItem();
+  this.style.display = 'none';
+  let err = this.parentElement.querySelector('.img-err');
+  if(!err){ err = document.createElement('div'); err.className = 'img-err'; this.parentElement.appendChild(err); }
+  err.textContent = '图片未找到：' + (it ? it.file : '');
+});
+
+document.addEventListener('keydown', e => {
+  if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if(e.key === 'ArrowRight'){ e.preventDefault(); goNext(); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); goPrev(); }
+  else if(e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); reveal(); }
+  else if(e.key === '1'){ if(revealed) grade('know'); }
+  else if(e.key === '2'){ if(revealed) grade('dunno'); }
+});
+
+/* ================= 启动 ================= */
+buildOrder();
+render();
+</script>
+</body>
+</html>
