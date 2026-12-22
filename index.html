@@ -402,7 +402,8 @@ function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function lessonTitle(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i][0]===no) return '第'+no+'讲 '+LESSONS[i][1]; } return '第'+no+'讲'; }
-function imgSrc(it){ return '画/' + encodeURIComponent(it.file); }
+function baseName(f){ return f.replace(/\.(png|jpg|jpeg|webp|gif)$/i,''); }
+function imgSrc(it, size){ return (size==='thumb'?'thumb/':'img/') + encodeURIComponent(baseName(it.file)) + '.jpg'; }
 
 var STORAGE_KEY = 'art_review_status_v2';
 var THEME_KEY = 'art_review_theme';
@@ -611,7 +612,7 @@ function renderGallery(){
   pool.forEach(function(it){
     var st=status[it.key];
     var card=document.createElement('div'); card.className='gcard';
-    card.innerHTML='<div class="gimg"><img loading="lazy" src="'+imgSrc(it)+'" alt="'+esc(it.title)+'"></div>'+
+    card.innerHTML='<div class="gimg"><img loading="lazy" src="'+imgSrc(it,'thumb')+'" alt="'+esc(it.title)+'"></div>'+
       '<div class="gmeta"><div class="gtitle">'+esc(it.title)+'</div>'+
       '<div class="gauthor">'+esc(it.author)+'</div>'+
       '<div class="gschool">'+esc(it.school||'')+'</div></div>'+
