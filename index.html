@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>西方美术通史 · 识图复习</title>
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
     --bg:#f5efe3;
@@ -19,17 +17,16 @@
     --green-bg:#e8f2ea;
     --red:#b5543f;
     --red-bg:#f8e9e4;
-    --amber:#b58a3a;
+    --blue:#4a6fa5;
+    --blue-bg:#e9eff7;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    min-height:100vh;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);min-height:100vh;
   }
-  .wrap{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
 
   header{text-align:center;padding:8px 0 4px}
   header h1{
@@ -49,24 +46,26 @@
 
   .bar{height:8px;background:#e9dfc9;border-radius:99px;overflow:hidden;margin:10px auto 4px;max-width:560px}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bronze),#c09a5e);transition:width .3s}
-  .pct{text-align:center;font-size:12px;color:var(--muted);margin-bottom:16px}
+  .pct{text-align:center;font-size:12px;color:var(--muted);margin-bottom:12px}
 
-  .toolbar{
-    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;
-    margin:6px 0 18px;
-  }
+  .toolbar{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin:4px 0 10px}
+  .toolbar2{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin:0 0 18px}
   .seg{display:inline-flex;background:#ece3d0;border-radius:10px;padding:3px;gap:2px}
   .seg button{
     border:none;background:transparent;cursor:pointer;font-size:13px;color:#6b5f4b;
-    padding:7px 14px;border-radius:8px;font-family:inherit;transition:.15s;
+    padding:7px 13px;border-radius:8px;font-family:inherit;transition:.15s;white-space:nowrap;
   }
   .seg button:hover{color:var(--bronze-d)}
   .seg button.on{background:#fffdf7;color:var(--bronze-d);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .search input{
+
+  select,input[type=text]{
     border:1px solid var(--line);border-radius:10px;background:var(--card);
-    padding:8px 12px;font-size:13px;font-family:inherit;width:170px;outline:none;color:var(--ink);
+    padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);outline:none;
   }
-  .search input:focus{border-color:var(--bronze)}
+  select:focus,input[type=text]:focus{border-color:var(--bronze)}
+  select{max-width:230px}
+  .search input{width:160px}
+
   .ghost{
     border:1px solid var(--line);background:var(--card);color:#8a6a45;cursor:pointer;
     border-radius:10px;padding:7px 13px;font-size:13px;font-family:inherit;transition:.15s;
@@ -81,25 +80,20 @@
     background:#191613;min-height:320px;display:flex;align-items:center;justify-content:center;
     position:relative;cursor:zoom-in;
   }
-  .img-wrap img{
-    max-width:100%;max-height:62vh;display:block;object-fit:contain;
-  }
+  .img-wrap img{max-width:100%;max-height:64vh;display:block;object-fit:contain}
   .img-wrap .img-err{color:#d9c9a8;font-size:14px;padding:40px 20px;text-align:center}
   .img-wrap .peek{
     position:absolute;right:12px;top:12px;font-size:12px;color:#d9c9a8;background:rgba(0,0,0,.35);
     padding:4px 10px;border-radius:999px;letter-spacing:1px;
   }
 
-  .answer{
-    padding:18px 20px 20px;text-align:center;border-top:1px solid var(--line);
-  }
+  .answer{padding:18px 20px 20px;text-align:center;border-top:1px solid var(--line)}
   .answer .qa{color:var(--muted);font-size:13px;margin-bottom:12px;min-height:18px}
   .answer .hidden-row{min-height:44px;display:flex;align-items:center;justify-content:center}
   .reveal{
     border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;
     color:#fff;background:linear-gradient(135deg,var(--bronze),#a87f4a);
-    padding:11px 30px;border-radius:12px;letter-spacing:2px;box-shadow:0 4px 14px rgba(140,106,63,.3);
-    transition:.15s;
+    padding:11px 30px;border-radius:12px;letter-spacing:2px;box-shadow:0 4px 14px rgba(140,106,63,.3);transition:.15s;
   }
   .reveal:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(140,106,63,.4)}
   .answer .author{
@@ -107,8 +101,15 @@
   }
   .answer .title{
     font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;font-weight:900;
-    color:#3a3328;letter-spacing:1px;line-height:1.3;margin-bottom:14px;
+    color:#3a3328;letter-spacing:1px;line-height:1.3;margin-bottom:12px;
   }
+  .answer .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .answer .meta span{
+    font-size:12.5px;padding:4px 12px;border-radius:999px;
+  }
+  .meta .m-lesson{background:var(--blue-bg);color:var(--blue);border:1px solid #d5e0f0}
+  .meta .m-school{background:#f4eee0;color:var(--bronze-d);border:1px solid #e7dcc3}
+
   .grade{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .grade button{
     border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
@@ -125,19 +126,20 @@
     border-radius:12px;padding:10px 20px;font-size:14px;font-family:inherit;transition:.15s;
   }
   .nav button:hover{border-color:var(--bronze);color:var(--bronze-d)}
-  .nav .counter{font-size:13px;color:var(--muted);min-width:120px;text-align:center}
+  .nav .counter{font-size:13px;color:var(--muted);min-width:130px;text-align:center}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
   .gcard{
     background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
     cursor:pointer;transition:.15s;position:relative;
   }
   .gcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(90,70,40,.12)}
-  .gimg{background:#191613;height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .gimg{background:#191613;height:135px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .gimg img{width:100%;height:100%;object-fit:cover;display:block}
   .gmeta{padding:9px 11px 11px}
   .gmeta .gtitle{font-size:14px;font-weight:600;color:#3a3328;line-height:1.35}
   .gmeta .gauthor{font-size:12px;color:var(--muted);margin-top:2px}
+  .gmeta .gschool{font-size:11px;color:var(--blue);margin-top:3px}
   .badge{
     position:absolute;top:8px;right:8px;font-size:11px;padding:2px 9px;border-radius:999px;
     background:rgba(255,255,255,.92);color:#9a8d78;
@@ -146,17 +148,13 @@
   .badge.b-dunno{background:#fbe9e4;color:var(--red)}
 
   .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
-  footer{
-    text-align:center;color:var(--muted);font-size:12px;margin-top:28px;line-height:1.8;
-  }
-  footer kbd{
-    background:#ece3d0;border:1px solid #dccfb4;border-radius:5px;padding:1px 6px;
-    font-family:inherit;font-size:11px;
-  }
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px;line-height:1.8}
+  footer kbd{background:#ece3d0;border:1px solid #dccfb4;border-radius:5px;padding:1px 6px;font-family:inherit;font-size:11px}
   @media(max-width:560px){
     header h1{font-size:22px}
     .answer .title{font-size:24px}
     .img-wrap{min-height:220px}
+    select{max-width:100%}
   }
 </style>
 </head>
@@ -164,7 +162,7 @@
 <div class="wrap">
   <header>
     <h1>西方美术通史 · 识图复习</h1>
-    <p class="sub">看画，回忆作者与画名，再点开核对</p>
+    <p class="sub">看画，回忆作者与画名，再点开核对（可按课次 / 画派筛选）</p>
     <div class="stats">
       <span class="chip">共 <b id="totalCount">0</b> 幅</span>
       <span class="chip">会了 <b class="k" id="statKnow">0</b></span>
@@ -189,6 +187,10 @@
       <button data-filter="done">已掌握</button>
     </div>
     <div class="search"><input id="searchInput" type="text" placeholder="搜索作者 / 画名"></div>
+  </nav>
+  <nav class="toolbar2">
+    <select id="lessonSel"></select>
+    <select id="schoolSel"></select>
     <button class="ghost" id="resetBtn">重置进度</button>
   </nav>
 
@@ -206,6 +208,10 @@
         <div id="answerShown" hidden>
           <div class="author" id="answerAuthor"></div>
           <div class="title" id="answerTitle"></div>
+          <div class="meta">
+            <span class="m-lesson" id="answerLesson"></span>
+            <span class="m-school" id="answerSchool"></span>
+          </div>
           <div class="grade">
             <button class="g-know" id="gradeKnow">会了 ✓</button>
             <button class="g-dunno" id="gradeDunno">不会 ✗</button>
@@ -226,297 +232,210 @@
 
   <footer>
     快捷键：<kbd>←</kbd> <kbd>→</kbd> 切换 · <kbd>空格</kbd> 显示答案 · <kbd>1</kbd> 会了 · <kbd>2</kbd> 不会<br>
-    进度会自动保存在本浏览器中；请把本文件与「画」文件夹放在同一目录下使用。
+    进度自动保存在本浏览器；本页与「画」文件夹同目录即可，或在线使用。
   </footer>
 </div>
 
 <script>
-/* ================= 数据：来自「画」文件夹的文件名 ================= */
-const FILES = [
-"安布罗乔·洛伦采蒂《治世之城》.png",
-"安布罗乔·洛伦采蒂《治世之野》.png",
-"安德烈·卡斯塔尼诺《最后的晚餐》.png",
-"安德烈·皮萨诺《耶稣受洗（南门）》.png",
-"安德烈·韦罗基奥《大卫》.png",
-"安德烈·韦罗基奥《基督受洗》.png",
-"安吉利科修士《受胎告知》.png",
-"安吉利科修士《受胎告知》(1).png",
-"贝尼尼《大卫》.png",
-"波提切利《春》.png",
-"波提切利《三博士朝圣》.png",
-"波提切利《维纳斯的诞生》.png",
-"布隆齐诺《维纳斯、丘比特、愚蠢与时间》.png",
-"布鲁内莱斯基 佛罗伦萨主教堂（圣母百花大教堂）穹顶.png",
-"布鲁内莱斯基《以撒的献祭》.png",
-"达芬奇、安布罗桥·德·普雷迪斯《岩间圣母》.png",
-"达芬奇《蒙娜丽莎》.png",
-"达芬奇《圣母子与圣安妮》.png",
-"达芬奇《施洗者圣约翰》.png",
-"达芬奇《岩间圣母》.png",
-"达芬奇《最后的晚餐》.png",
-"丁托列托《迦南的婚礼》.png",
-"丁托列托《天堂之歌》.png",
-"丁托列托《最后的晚餐》.png",
-"杜乔《马塞塔祭坛画》.png",
-"杜乔《马塞塔祭坛画》（1）.png",
-"杜乔《马塞塔祭坛画》（2）.png",
-"多梅尼科·吉兰达约《祖孙像》.png",
-"多纳泰罗《大卫》.png",
-"吉伯尔蒂《天堂之门》.png",
-"吉伯尔蒂《以撒的献祭》.png",
-"柯勒乔《基督诞生》.png",
-"柯勒乔《圣母升天》.png",
-"拉斐尔《基督变容》.png",
-"拉斐尔《圣凯瑟琳》.png",
-"拉斐尔《西斯廷圣母》.png",
-"拉斐尔《雅典学院》.png",
-"拉斐尔《自画像》.png",
-"利皮修士《圣母子》.png",
-"利皮修士《圣母子》（1）.png",
-"马尔蒂尼《受胎告知》.png",
-"马萨乔《纳税钱》.png",
-"马萨乔《圣三位一体》.png",
-"米开朗基罗《哀悼基督》.png",
-"米开朗基罗《创造亚当》.png",
-"米开朗基罗《大卫》.png",
-"米开朗基罗《摩西》.png",
-"米开朗基罗《圣约翰》.png",
-"米开朗基罗《最后的审判》.png",
-"帕米贾尼诺《长颈圣母》.png",
-"帕米贾尼诺《自画像》.png",
-"蓬托尔莫《下十字架》.png",
-"皮耶罗·德拉·弗朗西斯卡《基督受洗》.png",
-"皮耶罗·德拉·弗朗西斯卡《蒙特费尔特罗祭坛画》.png",
-"乔尔乔内、提香《田园合奏》.png",
-"乔尔乔内《扮成大卫的自画像》.png",
-"乔尔乔内《暴风雨》.png",
-"乔尔乔内《沉睡的维纳斯》.png",
-"乔托《哀悼基督》.png",
-"乔托《末日审判》.png",
-"乔托《圣方济各喂小鸟》.png",
-"乔托《耶稣进入耶路撒冷》.png",
-"乔托《犹大的背叛》.png",
-"乔瓦尼·贝利尼、提香《众神的盛宴》.png",
-"乔瓦尼·贝利尼《圣约伯祭坛画》.png",
-"乔瓦尼·贝利尼《圣扎卡里亚祭坛画》.png",
-"提香《安德里亚的酒神》.png",
-"提香《佩萨罗家族的圣母》.png",
-"提香《圣母升天》.png",
-"提香《乌尔比诺的维纳斯》.png",
-"提香《自画像》.png",
-"提香《自画像》（1）.png",
-"委罗内塞《迦南的婚礼》.png",
-"委罗内塞《利未家的宴饮》.png",
-"真蒂莱·贝利尼《真十字架的游行》.png"
-];
+const LESSONS = [["第3讲", "文艺复兴的先声（13–14世纪）"], ["第4讲", "15世纪佛罗伦萨（早期文艺复兴）"], ["第5讲", "盛期文艺复兴"], ["第6讲", "威尼斯画派与样式主义"], ["第7讲", "弗莱芒文艺复兴（尼德兰）"], ["第8讲", "北方文艺复兴（法国·西班牙·德国）"], ["第9讲", "巴洛克艺术 I（意大利·西班牙）"], ["第10讲", "巴洛克艺术 II（佛兰德斯·荷兰·法国）"], ["第11讲", "洛可可与启蒙时代英国绘画"], ["第12讲", "新古典主义与浪漫主义"], ["第13讲", "19世纪下半叶（现实主义·印象派·后印象派·象征主义）"], ["第14讲", "20世纪现代主义 I"]];
+const DATA = [["乔托《哀悼基督》.png", "乔托", "哀悼基督", "第3讲", "佛罗伦萨画派（原始文艺复兴）"], ["乔托《圣方济各喂小鸟》.png", "乔托", "圣方济各喂小鸟", "第3讲", "佛罗伦萨画派（原始文艺复兴）"], ["乔托《末日审判》.png", "乔托", "末日审判", "第3讲", "佛罗伦萨画派（原始文艺复兴）"], ["乔托《犹大的背叛》.png", "乔托", "犹大的背叛", "第3讲", "佛罗伦萨画派（原始文艺复兴）"], ["乔托《耶稣进入耶路撒冷》.png", "乔托", "耶稣进入耶路撒冷", "第3讲", "佛罗伦萨画派（原始文艺复兴）"], ["安布罗乔·洛伦采蒂《治世之城》.png", "安布罗乔·洛伦采蒂", "治世之城", "第3讲", "锡耶纳画派（原始文艺复兴）"], ["安布罗乔·洛伦采蒂《治世之野》.png", "安布罗乔·洛伦采蒂", "治世之野", "第3讲", "锡耶纳画派（原始文艺复兴）"], ["杜乔《马塞塔祭坛画》.png", "杜乔", "马塞塔祭坛画", "第3讲", "锡耶纳画派（原始文艺复兴）"], ["杜乔《马塞塔祭坛画》（1）.png", "杜乔", "马塞塔祭坛画", "第3讲", "锡耶纳画派（原始文艺复兴）"], ["杜乔《马塞塔祭坛画》（2）.png", "杜乔", "马塞塔祭坛画", "第3讲", "锡耶纳画派（原始文艺复兴）"], ["马尔蒂尼《受胎告知》.png", "马尔蒂尼", "受胎告知", "第3讲", "锡耶纳画派（国际哥特式）"], ["利皮修士《圣母子》.png", "利皮修士", "圣母子", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["利皮修士《圣母子》（1）.png", "利皮修士", "圣母子", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["吉伯尔蒂《以撒的献祭》.png", "吉伯尔蒂", "以撒的献祭", "第4讲", "早期文艺复兴（雕塑）"], ["吉伯尔蒂《天堂之门》.png", "吉伯尔蒂", "天堂之门", "第4讲", "早期文艺复兴（雕塑）"], ["多纳泰罗《大卫》.png", "多纳泰罗", "大卫", "第4讲", "早期文艺复兴（雕塑）"], ["安吉利科修士《受胎告知》.png", "安吉利科修士", "受胎告知", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["安吉利科修士《受胎告知》(1).png", "安吉利科修士", "受胎告知", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["安德烈·皮萨诺《耶稣受洗（南门）》.png", "安德烈·皮萨诺", "耶稣受洗（南门）", "第4讲", "早期文艺复兴（佛罗伦萨）"], ["布鲁内莱斯基《以撒的献祭》.png", "布鲁内莱斯基", "以撒的献祭", "第4讲", "早期文艺复兴（建筑）"], ["布鲁内莱斯基 佛罗伦萨主教堂（圣母百花大教堂）穹顶.png", "布鲁内莱斯基", "佛罗伦萨主教堂（圣母百花大教堂）穹顶", "第4讲", "早期文艺复兴（建筑）"], ["波提切利《三博士朝圣》.png", "波提切利", "三博士朝圣", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["波提切利《春》.png", "波提切利", "春", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["波提切利《维纳斯的诞生》.png", "波提切利", "维纳斯的诞生", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["皮耶罗·德拉·弗朗西斯卡《基督受洗》.png", "皮耶罗·德拉·弗朗西斯卡", "基督受洗", "第4讲", "早期文艺复兴"], ["皮耶罗·德拉·弗朗西斯卡《蒙特费尔特罗祭坛画》.png", "皮耶罗·德拉·弗朗西斯卡", "蒙特费尔特罗祭坛画", "第4讲", "早期文艺复兴"], ["马萨乔《圣三位一体》.png", "马萨乔", "圣三位一体", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["马萨乔《纳税钱》.png", "马萨乔", "纳税钱", "第4讲", "早期文艺复兴（佛罗伦萨画派）"], ["多梅尼科·吉兰达约《祖孙像》.png", "多梅尼科·吉兰达约", "祖孙像", "第5讲", "早期文艺复兴（佛罗伦萨画派）"], ["多米尼科·吉兰达约《牧羊人来拜》.png", "多米尼科·吉兰达约", "牧羊人来拜", "第5讲", "早期文艺复兴（佛罗伦萨画派）"], ["安德烈·卡斯塔尼诺《最后的晚餐》.png", "安德烈·卡斯塔尼诺", "最后的晚餐", "第5讲", "早期文艺复兴（佛罗伦萨画派）"], ["安德烈·韦罗基奥《基督受洗》.png", "安德烈·韦罗基奥", "基督受洗", "第5讲", "早期文艺复兴（佛罗伦萨画派）"], ["安德烈·韦罗基奥《大卫》.png", "安德烈·韦罗基奥", "大卫", "第5讲", "早期文艺复兴（佛罗伦萨画派）"], ["拉斐尔《圣凯瑟琳》.png", "拉斐尔", "圣凯瑟琳", "第5讲", "盛期文艺复兴"], ["拉斐尔《基督变容》.png", "拉斐尔", "基督变容", "第5讲", "盛期文艺复兴"], ["拉斐尔《教皇尤利乌斯二世肖像》.png", "拉斐尔", "教皇尤利乌斯二世肖像", "第5讲", "盛期文艺复兴"], ["拉斐尔《自画像》.png", "拉斐尔", "自画像", "第5讲", "盛期文艺复兴"], ["拉斐尔《西斯廷圣母》.png", "拉斐尔", "西斯廷圣母", "第5讲", "盛期文艺复兴"], ["拉斐尔《雅典学院》.png", "拉斐尔", "雅典学院", "第5讲", "盛期文艺复兴"], ["米开朗基罗《创造亚当》.png", "米开朗基罗", "创造亚当", "第5讲", "盛期文艺复兴"], ["米开朗基罗《哀悼基督》.png", "米开朗基罗", "哀悼基督", "第5讲", "盛期文艺复兴"], ["米开朗基罗《圣约翰》.png", "米开朗基罗", "圣约翰", "第5讲", "盛期文艺复兴"], ["米开朗基罗《大卫》.png", "米开朗基罗", "大卫", "第5讲", "盛期文艺复兴"], ["米开朗基罗《摩西》.png", "米开朗基罗", "摩西", "第5讲", "盛期文艺复兴"], ["米开朗基罗《最后的审判》.png", "米开朗基罗", "最后的审判", "第5讲", "盛期文艺复兴"], ["达芬奇《圣母子与圣安妮》.png", "达芬奇", "圣母子与圣安妮", "第5讲", "盛期文艺复兴"], ["达芬奇《岩间圣母》.png", "达芬奇", "岩间圣母", "第5讲", "盛期文艺复兴"], ["达芬奇《施洗者圣约翰》.png", "达芬奇", "施洗者圣约翰", "第5讲", "盛期文艺复兴"], ["达芬奇《最后的晚餐》.png", "达芬奇", "最后的晚餐", "第5讲", "盛期文艺复兴"], ["达芬奇《蒙娜丽莎》.png", "达芬奇", "蒙娜丽莎", "第5讲", "盛期文艺复兴"], ["达芬奇、安布罗桥·德·普雷迪斯《岩间圣母》.png", "达芬奇、安布罗桥·德·普雷迪斯", "岩间圣母", "第5讲", "盛期文艺复兴"], ["丁托列托《天堂之歌》.png", "丁托列托", "天堂之歌", "第6讲", "威尼斯画派"], ["丁托列托《最后的晚餐》.png", "丁托列托", "最后的晚餐", "第6讲", "威尼斯画派"], ["丁托列托《迦南的婚礼》.png", "丁托列托", "迦南的婚礼", "第6讲", "威尼斯画派"], ["乔尔乔内《扮成大卫的自画像》.png", "乔尔乔内", "扮成大卫的自画像", "第6讲", "威尼斯画派"], ["乔尔乔内《暴风雨》.png", "乔尔乔内", "暴风雨", "第6讲", "威尼斯画派"], ["乔尔乔内《沉睡的维纳斯》.png", "乔尔乔内", "沉睡的维纳斯", "第6讲", "威尼斯画派"], ["乔尔乔内、提香《田园合奏》.png", "乔尔乔内、提香", "田园合奏", "第6讲", "威尼斯画派"], ["乔瓦尼·贝利尼《圣扎卡里亚祭坛画》.png", "乔瓦尼·贝利尼", "圣扎卡里亚祭坛画", "第6讲", "威尼斯画派"], ["乔瓦尼·贝利尼《圣约伯祭坛画》.png", "乔瓦尼·贝利尼", "圣约伯祭坛画", "第6讲", "威尼斯画派"], ["乔瓦尼·贝利尼、提香《众神的盛宴》.png", "乔瓦尼·贝利尼、提香", "众神的盛宴", "第6讲", "威尼斯画派"], ["委罗内塞《利未家的宴饮》.png", "委罗内塞", "利未家的宴饮", "第6讲", "威尼斯画派"], ["委罗内塞《迦南的婚礼》.png", "委罗内塞", "迦南的婚礼", "第6讲", "威尼斯画派"], ["布隆齐诺《维纳斯、丘比特、愚蠢与时间》.png", "布隆齐诺", "维纳斯、丘比特、愚蠢与时间", "第6讲", "样式主义"], ["帕米贾尼诺《自画像》.png", "帕米贾尼诺", "自画像", "第6讲", "样式主义"], ["帕米贾尼诺《长颈圣母》.png", "帕米贾尼诺", "长颈圣母", "第6讲", "样式主义"], ["提香《乌尔比诺的维纳斯》.png", "提香", "乌尔比诺的维纳斯", "第6讲", "威尼斯画派"], ["提香《佩萨罗家族的圣母》.png", "提香", "佩萨罗家族的圣母", "第6讲", "威尼斯画派"], ["提香《圣母升天》.png", "提香", "圣母升天", "第6讲", "威尼斯画派"], ["提香《安德里亚的酒神》.png", "提香", "安德里亚的酒神", "第6讲", "威尼斯画派"], ["提香《查理五世像》.png", "提香", "查理五世像", "第6讲", "威尼斯画派"], ["提香《自画像》.png", "提香", "自画像", "第6讲", "威尼斯画派"], ["提香《自画像》（1）.png", "提香", "自画像", "第6讲", "威尼斯画派"], ["柯勒乔《圣母升天》.png", "柯勒乔", "圣母升天", "第6讲", "样式主义"], ["柯勒乔《基督诞生》.png", "柯勒乔", "基督诞生", "第6讲", "样式主义"], ["真蒂莱·贝利尼《真十字架的游行》.png", "真蒂莱·贝利尼", "真十字架的游行", "第6讲", "威尼斯画派"], ["蓬托尔莫《下十字架》.png", "蓬托尔莫", "下十字架", "第6讲", "样式主义"], ["凡·艾克兄弟《根特祭坛画》.png", "凡·艾克兄弟", "根特祭坛画", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["杨·凡·艾克《戴红头巾的男子》.png", "杨·凡·艾克", "戴红头巾的男子", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["杨·凡·艾克《阿尔诺芬尼夫妇像》.png", "杨·凡·艾克", "阿尔诺芬尼夫妇像", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["汉斯·梅姆林《圣约翰祭坛画》.png", "汉斯·梅姆林", "圣约翰祭坛画", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["汉斯·梅姆林《波提纳里夫妇像》.png", "汉斯·梅姆林", "波提纳里夫妇像", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["罗伯特·康平《梅洛德祭坛画》.png", "罗伯特·康平", "梅洛德祭坛画", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["罗杰·凡·德·韦登《下十字架》.png", "罗杰·凡·德·韦登", "下十字架", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["罗杰·凡·德·韦登《基督受难》.png", "罗杰·凡·德·韦登", "基督受难", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["罗杰·凡·德·韦登《海诺编年史》.png", "罗杰·凡·德·韦登", "海诺编年史", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["老彼得·勃鲁盖尔《农民的婚礼》.png", "老彼得·勃鲁盖尔", "农民的婚礼", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["老彼得·勃鲁盖尔《受难之路》.png", "老彼得·勃鲁盖尔", "受难之路", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["老彼得·勃鲁盖尔《死神的胜利》.png", "老彼得·勃鲁盖尔", "死神的胜利", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["老彼得·勃鲁盖尔《猎归》.png", "老彼得·勃鲁盖尔", "猎归", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["老彼得·勃鲁盖尔《盲人领路》.png", "老彼得·勃鲁盖尔", "盲人领路", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["耶罗尼米斯·博斯《人间乐园》.png", "耶罗尼米斯·博斯", "人间乐园", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["耶罗尼米斯·博斯《干草车》.png", "耶罗尼米斯·博斯", "干草车", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["雨果·凡·德·胡斯《波提纳里祭坛画》.png", "雨果·凡·德·胡斯", "波提纳里祭坛画", "第7讲", "弗莱芒文艺复兴（尼德兰）"], ["丢勒《书斋里的圣哲罗姆》.png", "丢勒", "书斋里的圣哲罗姆", "第8讲", "北方文艺复兴（德国）"], ["丢勒《亚当与夏娃》.png", "丢勒", "亚当与夏娃", "第8讲", "北方文艺复兴（德国）"], ["丢勒《亚当与夏娃》（1）.png", "丢勒", "亚当与夏娃", "第8讲", "北方文艺复兴（德国）"], ["丢勒《启示录四骑士》.png", "丢勒", "启示录四骑士", "第8讲", "北方文艺复兴（德国）"], ["丢勒《忧郁I》.png", "丢勒", "忧郁I", "第8讲", "北方文艺复兴（德国）"], ["丢勒《测量法》.png", "丢勒", "测量法", "第8讲", "北方文艺复兴（德国）"], ["丢勒《自画像》.png", "丢勒", "自画像", "第8讲", "北方文艺复兴（德国）"], ["丢勒《自画像》（1）.png", "丢勒", "自画像", "第8讲", "北方文艺复兴（德国）"], ["丢勒《自画像》（2）.png", "丢勒", "自画像", "第8讲", "北方文艺复兴（德国）"], ["丢勒《骑士、死神和魔鬼》.png", "丢勒", "骑士、死神和魔鬼", "第8讲", "北方文艺复兴（德国）"], ["哈特曼·舍德尔《纽伦堡编年史》.png", "哈特曼·舍德尔", "纽伦堡编年史", "第8讲", "北方文艺复兴（德国版画）"], ["小汉斯·荷尔拜因《亨利八世像》.png", "小汉斯·荷尔拜因", "亨利八世像", "第8讲", "北方文艺复兴（德国）"], ["小汉斯·荷尔拜因《大使像》.png", "小汉斯·荷尔拜因", "大使像", "第8讲", "北方文艺复兴（德国）"], ["小汉斯·荷尔拜因《鹿特丹的伊拉斯谟肖像》.png", "小汉斯·荷尔拜因", "鹿特丹的伊拉斯谟肖像", "第8讲", "北方文艺复兴（德国）"], ["弗朗索瓦·克卢埃《浴室中的女子》.png", "弗朗索瓦·克卢埃", "浴室中的女子", "第8讲", "北方文艺复兴（法国）"], ["提香之后的画家《查理五世像》.png", "提香之后的画家", "查理五世像", "第8讲", "北方文艺复兴（西班牙宫廷肖像）"], ["本韦努托·切利尼《弗朗索瓦一世盐罐》.png", "本韦努托·切利尼", "弗朗索瓦一世盐罐", "第8讲", "样式主义（枫丹白露）"], ["枫丹白露派大师《埃丝特蕾姐妹》.png", "枫丹白露派大师", "埃丝特蕾姐妹", "第8讲", "枫丹白露派（法国）"], ["格吕内瓦尔德《伊森海姆祭坛》.png", "格吕内瓦尔德", "伊森海姆祭坛", "第8讲", "北方文艺复兴（德国）"], ["热尔曼·皮隆《为法国国王亨利二世和凯瑟琳·德·美第奇创作的陵墓雕刻》.png", "热尔曼·皮隆", "为法国国王亨利二世和凯瑟琳·德·美第奇创作的陵墓雕刻", "第8讲", "北方文艺复兴（法国雕塑）"], ["维特·施托斯《圣母祭坛》.png", "维特·施托斯", "圣母祭坛", "第8讲", "北方文艺复兴（德国·晚期哥特）"], ["让·克卢埃《法王弗朗索瓦一世像》.png", "让·克卢埃", "法王弗朗索瓦一世像", "第8讲", "北方文艺复兴（法国）"], ["让·富凯《梅伦双联画or圣司提反向圣母子介绍骑士埃蒂安》.png", "让·富凯", "梅伦双联画or圣司提反向圣母子介绍骑士埃蒂安", "第8讲", "北方文艺复兴（法国）"], ["让·富凯《法王查理七世像》.png", "让·富凯", "法王查理七世像", "第8讲", "北方文艺复兴（法国）"], ["马丁·施恩告尔《圣安东尼的诱惑》.png", "马丁·施恩告尔", "圣安东尼的诱惑", "第8讲", "北方文艺复兴（德国版画）"], ["马丁·施恩告尔《牧羊人来拜（或《耶稣诞生》）》.png", "马丁·施恩告尔", "牧羊人来拜（或《耶稣诞生》）", "第8讲", "北方文艺复兴（德国版画）"], ["卡拉瓦乔《召唤圣马太》.png", "卡拉瓦乔", "召唤圣马太", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["卡拉瓦乔《圣保罗的皈依》.png", "卡拉瓦乔", "圣保罗的皈依", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["卡拉瓦乔《大卫和歌利亚的头》.png", "卡拉瓦乔", "大卫和歌利亚的头", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["卡拉瓦乔《捧果篮的男孩》.png", "卡拉瓦乔", "捧果篮的男孩", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["卡拉瓦乔《斩首施洗者约翰》.png", "卡拉瓦乔", "斩首施洗者约翰", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["卡拉瓦乔《朱迪斯斩首荷罗孚尼》.png", "卡拉瓦乔", "朱迪斯斩首荷罗孚尼", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["卡拉瓦乔《莎乐美和施洗者约翰的头》.png", "卡拉瓦乔", "莎乐美和施洗者约翰的头", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["委拉斯贵支《宫娥》.png", "委拉斯贵支", "宫娥", "第9讲", "巴洛克（西班牙）"], ["委拉斯贵支《教皇英诺森十世肖像》.png", "委拉斯贵支", "教皇英诺森十世肖像", "第9讲", "巴洛克（西班牙）"], ["委拉斯贵支《耶稣在马大和玛丽家中》.png", "委拉斯贵支", "耶稣在马大和玛丽家中", "第9讲", "巴洛克（西班牙）"], ["委拉斯贵支《腓力四世像》.png", "委拉斯贵支", "腓力四世像", "第9讲", "巴洛克（西班牙）"], ["委拉斯贵支《酒神巴库斯》.png", "委拉斯贵支", "酒神巴库斯", "第9讲", "巴洛克（西班牙）"], ["弗朗切斯科·德·苏巴朗《上帝的羔羊》.png", "弗朗切斯科·德·苏巴朗", "上帝的羔羊", "第9讲", "巴洛克（西班牙）"], ["弗朗切斯科·德·苏巴朗《冥想的圣方济各》.png", "弗朗切斯科·德·苏巴朗", "冥想的圣方济各", "第9讲", "巴洛克（西班牙）"], ["弗朗切斯科·德·苏巴朗《圣赛拉皮翁》.png", "弗朗切斯科·德·苏巴朗", "圣赛拉皮翁", "第9讲", "巴洛克（西班牙）"], ["真蒂莱斯基《作为绘画隐喻的自画像》.png", "真蒂莱斯基", "作为绘画隐喻的自画像", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["真蒂莱斯基《朱迪斯和女仆》.png", "真蒂莱斯基", "朱迪斯和女仆", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["真蒂莱斯基《朱迪斯斩首荷罗孚尼》.png", "真蒂莱斯基", "朱迪斯斩首荷罗孚尼", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["真蒂莱斯基《苏珊娜和长老》.png", "真蒂莱斯基", "苏珊娜和长老", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["真蒂莱斯基《莎乐美和施洗者约翰的头》.png", "真蒂莱斯基", "莎乐美和施洗者约翰的头", "第9讲", "巴洛克（卡拉瓦乔主义）"], ["贝尼尼《冥王劫夺冥后》.png", "贝尼尼", "冥王劫夺冥后", "第9讲", "巴洛克（意大利）"], ["贝尼尼《圣特雷莎的迷狂》.png", "贝尼尼", "圣特雷莎的迷狂", "第9讲", "巴洛克（意大利）"], ["贝尼尼《大卫》.png", "贝尼尼", "大卫", "第9讲", "巴洛克（意大利）"], ["贝尼尼《阿波罗和达芙妮》.png", "贝尼尼", "阿波罗和达芙妮", "第9讲", "巴洛克（意大利）"], ["里贝拉《圣巴多罗买的殉难》.png", "里贝拉", "圣巴多罗买的殉难", "第9讲", "巴洛克（西班牙）"], ["亚森特·里戈《路易十四像》.png", "亚森特·里戈", "路易十四像", "第10讲", "法国古典主义（巴洛克）"], ["伦勃朗《伦勃朗和萨斯基亚》.png", "伦勃朗", "伦勃朗和萨斯基亚", "第10讲", "荷兰黄金时代（巴洛克）"], ["伦勃朗《夜巡》.png", "伦勃朗", "夜巡", "第10讲", "荷兰黄金时代（巴洛克）"], ["伦勃朗《扮成朱庇特的自画像》.png", "伦勃朗", "扮成朱庇特的自画像", "第10讲", "荷兰黄金时代（巴洛克）"], ["伦勃朗《杜普医生的解剖课》.png", "伦勃朗", "杜普医生的解剖课", "第10讲", "荷兰黄金时代（巴洛克）"], ["伦勃朗《浪子回头》.png", "伦勃朗", "浪子回头", "第10讲", "荷兰黄金时代（巴洛克）"], ["伦勃朗《犹太新娘》.png", "伦勃朗", "犹太新娘", "第10讲", "荷兰黄金时代（巴洛克）"], ["克劳德·洛兰《劫掠欧罗巴的海景》.png", "克劳德·洛兰", "劫掠欧罗巴的海景", "第10讲", "法国古典主义（巴洛克）"], ["克劳德·洛兰《阿波罗和缪斯在帕纳索斯山上》.png", "克劳德·洛兰", "阿波罗和缪斯在帕纳索斯山上", "第10讲", "法国古典主义（巴洛克）"], ["哈尔斯《一对夫妇的肖像》.png", "哈尔斯", "一对夫妇的肖像", "第10讲", "荷兰黄金时代（巴洛克）"], ["哈尔斯《吉普赛女郎》.png", "哈尔斯", "吉普赛女郎", "第10讲", "荷兰黄金时代（巴洛克）"], ["哈尔斯《哈勒姆市民警卫队枪炮手群像》.png", "哈尔斯", "哈勒姆市民警卫队枪炮手群像", "第10讲", "荷兰黄金时代（巴洛克）"], ["哈尔斯《快乐的酒鬼》.png", "哈尔斯", "快乐的酒鬼", "第10讲", "荷兰黄金时代（巴洛克）"], ["普桑《劫掠萨宾妇女》.png", "普桑", "劫掠萨宾妇女", "第10讲", "法国古典主义（巴洛克）"], ["普桑《自画像》.png", "普桑", "自画像", "第10讲", "法国古典主义（巴洛克）"], ["普桑《阿卡迪亚牧人》.png", "普桑", "阿卡迪亚牧人", "第10讲", "法国古典主义（巴洛克）"], ["维米尔《军官和面带笑容的女子》.png", "维米尔", "军官和面带笑容的女子", "第10讲", "荷兰黄金时代（巴洛克）"], ["维米尔《地理学家》.png", "维米尔", "地理学家", "第10讲", "荷兰黄金时代（巴洛克）"], ["维米尔《天文学家》.png", "维米尔", "天文学家", "第10讲", "荷兰黄金时代（巴洛克）"], ["维米尔《持天平的女子》.png", "维米尔", "持天平的女子", "第10讲", "荷兰黄金时代（巴洛克）"], ["维米尔《窗前读信的女子》.png", "维米尔", "窗前读信的女子", "第10讲", "荷兰黄金时代（巴洛克）"], ["维米尔《音乐课》.png", "维米尔", "音乐课", "第10讲", "荷兰黄金时代（巴洛克）"], ["阿杜安·芒萨尔和夏尔·勒布伦《玻璃长廊（镜厅）》.png", "阿杜安·芒萨尔和夏尔·勒布伦", "玻璃长廊（镜厅）", "第10讲", "法国古典主义（巴洛克）"], ["鲁本斯《上十字架》.png", "鲁本斯", "上十字架", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《下十字架》.png", "鲁本斯", "下十字架", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《伊莎贝拉》.png", "鲁本斯", "伊莎贝拉", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《国王詹姆斯一世的寓言式荣耀》.png", "鲁本斯", "国王詹姆斯一世的寓言式荣耀", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《弗莱芒的乡村集市》.png", "鲁本斯", "弗莱芒的乡村集市", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《意大利村民的舞蹈》.png", "鲁本斯", "意大利村民的舞蹈", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《战争的恐怖》.png", "鲁本斯", "战争的恐怖", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《海伦》.png", "鲁本斯", "海伦", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《海伦和儿子弗朗兹》.png", "鲁本斯", "海伦和儿子弗朗兹", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《爱之园》.png", "鲁本斯", "爱之园", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《玛丽·德·美第奇抵达》.png", "鲁本斯", "玛丽·德·美第奇抵达", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《祝福和平的寓言》.png", "鲁本斯", "祝福和平的寓言", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《艺术家和妻子在金银花丛中》.png", "鲁本斯", "艺术家和妻子在金银花丛中", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《草帽》.png", "鲁本斯", "草帽", "第10讲", "巴洛克（佛兰德斯）"], ["鲁本斯《鲁本斯与妻子和儿子彼得》.png", "鲁本斯", "鲁本斯与妻子和儿子彼得", "第10讲", "巴洛克（佛兰德斯）"], ["华托《临时情人》.png", "华托", "临时情人", "第11讲", "洛可可（法国）"], ["华托《小丑》.png", "华托", "小丑", "第11讲", "洛可可（法国）"], ["华托《梅兹坦》.png", "华托", "梅兹坦", "第11讲", "洛可可（法国）"], ["华托《热尔桑的画店》.png", "华托", "热尔桑的画店", "第11讲", "洛可可（法国）"], ["华托《舟发西苔岛》.png", "华托", "舟发西苔岛", "第11讲", "洛可可（法国）"], ["夏尔丹《喝茶的妇人》.png", "夏尔丹", "喝茶的妇人", "第11讲", "洛可可（法国·静物写实）"], ["夏尔丹《市场归来》.png", "夏尔丹", "市场归来", "第11讲", "洛可可（法国·静物写实）"], ["夏尔丹《洗衣女》.png", "夏尔丹", "洗衣女", "第11讲", "洛可可（法国·静物写实）"], ["夏尔丹《肥皂泡》.png", "夏尔丹", "肥皂泡", "第11讲", "洛可可（法国·静物写实）"], ["夏尔丹《辛苦工作的母亲》.png", "夏尔丹", "辛苦工作的母亲", "第11讲", "洛可可（法国·静物写实）"], ["夏尔丹《金丝雀》.png", "夏尔丹", "金丝雀", "第11讲", "洛可可（法国·静物写实）"], ["夏尔丹.png", "夏尔丹", "（自画像/画家像）", "第11讲", "洛可可（法国·静物写实）"], ["布歇《下午茶》.png", "布歇", "下午茶", "第11讲", "洛可可（法国）"], ["布歇《中国渔夫》.png", "布歇", "中国渔夫", "第11讲", "洛可可（法国）"], ["布歇《中国舞蹈》.png", "布歇", "中国舞蹈", "第11讲", "洛可可（法国）"], ["布歇《劫夺欧罗巴》.png", "布歇", "劫夺欧罗巴", "第11讲", "洛可可（法国）"], ["布歇《大宫女》.png", "布歇", "大宫女", "第11讲", "洛可可（法国）"], ["布歇《梳妆》.png", "布歇", "梳妆", "第11讲", "洛可可（法国）"], ["布歇《维纳斯的诞生》.png", "布歇", "维纳斯的诞生", "第11讲", "洛可可（法国）"], ["布歇《蓬巴杜夫人像》.png", "布歇", "蓬巴杜夫人像", "第11讲", "洛可可（法国）"], ["庚斯勃罗《安德鲁斯夫妇》.png", "庚斯勃罗", "安德鲁斯夫妇", "第11讲", "英国绘画（启蒙时代）"], ["弗拉戈纳尔《偷吻》.png", "弗拉戈纳尔", "偷吻", "第11讲", "洛可可（法国）"], ["弗拉戈纳尔《秋千》.png", "弗拉戈纳尔", "秋千", "第11讲", "洛可可（法国）"], ["本杰明·韦斯特《伍尔夫将军之死》.png", "本杰明·韦斯特", "伍尔夫将军之死", "第11讲", "英国绘画（启蒙时代）"], ["约瑟夫·赖特《哲学家正在做关于太阳系的演讲，并用一盏灯代替太阳》.png", "约瑟夫·赖特", "哲学家正在做关于太阳系的演讲，并用一盏灯代替太阳", "第11讲", "英国绘画（启蒙时代）"], ["约瑟夫·赖特《鸟在空气泵里的实验》.png", "约瑟夫·赖特", "鸟在空气泵里的实验", "第11讲", "英国绘画（启蒙时代）"], ["荷加斯《时髦婚姻》.png", "荷加斯", "时髦婚姻", "第11讲", "英国绘画（启蒙时代）"], ["雷诺兹《军官本尼斯特·塔尔顿》.png", "雷诺兹", "军官本尼斯特·塔尔顿", "第11讲", "英国绘画（启蒙时代）"], ["雷诺兹《希思菲尔德勋爵》.png", "雷诺兹", "希思菲尔德勋爵", "第11讲", "英国绘画（启蒙时代）"], ["雷诺兹《扮成悲剧缪斯的西登斯夫人》.png", "雷诺兹", "扮成悲剧缪斯的西登斯夫人", "第11讲", "英国绘画（启蒙时代）"], ["雷诺兹《黄亚东像》.png", "雷诺兹", "黄亚东像", "第11讲", "英国绘画（启蒙时代）"], ["亨利·福塞利《梦魇》.png", "亨利·福塞利", "梦魇", "第12讲", "浪漫主义（英国）"], ["威廉·布莱克《失乐园》.png", "威廉·布莱克", "失乐园", "第12讲", "浪漫主义（英国）"], ["威廉·布莱克《远古时代》.png", "威廉·布莱克", "远古时代", "第12讲", "浪漫主义（英国）"], ["安杰丽卡·考夫曼《格拉古兄弟的母亲科涅莉亚把她的孩子们视若珍宝》.png", "安杰丽卡·考夫曼", "格拉古兄弟的母亲科涅莉亚把她的孩子们视若珍宝", "第12讲", "新古典主义"], ["安格尔《大宫女》.png", "安格尔", "大宫女", "第12讲", "新古典主义"], ["安格尔《大浴女》.png", "安格尔", "大浴女", "第12讲", "新古典主义"], ["安格尔《宫女与奴隶》.png", "安格尔", "宫女与奴隶", "第12讲", "新古典主义"], ["安格尔《拿破仑在帝国宝座上》.png", "安格尔", "拿破仑在帝国宝座上", "第12讲", "新古典主义"], ["安格尔《朱庇特与忒提丝》.png", "安格尔", "朱庇特与忒提丝", "第12讲", "新古典主义"], ["安格尔《荷马的礼赞》.png", "安格尔", "荷马的礼赞", "第12讲", "新古典主义"], ["弗里德里希《橡树林中的修道院》.png", "弗里德里希", "橡树林中的修道院", "第12讲", "浪漫主义（德国）"], ["德拉克洛瓦《希阿岛的屠杀》.png", "德拉克洛瓦", "希阿岛的屠杀", "第12讲", "浪漫主义"], ["德拉克洛瓦《自由引导人民》.png", "德拉克洛瓦", "自由引导人民", "第12讲", "浪漫主义"], ["德拉克洛瓦《萨尔丹纳帕勒之死》.png", "德拉克洛瓦", "萨尔丹纳帕勒之死", "第12讲", "浪漫主义"], ["戈雅《1808年5月2日的起义》.png", "戈雅", "1808年5月2日的起义", "第12讲", "浪漫主义"], ["戈雅《1808年5月3日夜间枪杀起义者》.png", "戈雅", "1808年5月3日夜间枪杀起义者", "第12讲", "浪漫主义"], ["戈雅《两个修士》.png", "戈雅", "两个修士", "第12讲", "浪漫主义"], ["戈雅《农神吞食自己的一个儿子》.png", "戈雅", "农神吞食自己的一个儿子", "第12讲", "浪漫主义"], ["戈雅《女巫的安息日》.png", "戈雅", "女巫的安息日", "第12讲", "浪漫主义"], ["戈雅《女巫的飞行》.png", "戈雅", "女巫的飞行", "第12讲", "浪漫主义"], ["戈雅《查理四世一家》.png", "戈雅", "查理四世一家", "第12讲", "浪漫主义"], ["戈雅《狂想曲》.png", "戈雅", "狂想曲", "第12讲", "浪漫主义"], ["戈雅《穿衣的马哈》.png", "戈雅", "穿衣的马哈", "第12讲", "浪漫主义"], ["戈雅《裸体的马哈》.png", "戈雅", "裸体的马哈", "第12讲", "浪漫主义"], ["皮埃尔·佩蒂特《安格尔肖像照》.png", "皮埃尔·佩蒂特", "安格尔肖像照", "第12讲", "摄影（肖像）"], ["籍里柯《梅杜萨之筏》.png", "籍里柯", "梅杜萨之筏", "第12讲", "浪漫主义"], ["籍里科《一条街道的忧郁和神秘》.png", "籍里科", "一条街道的忧郁和神秘", "第12讲", "浪漫主义"], ["籍里科《红塔》.png", "籍里科", "红塔", "第12讲", "浪漫主义"], ["籍里科《自画像》.png", "籍里科", "自画像", "第12讲", "浪漫主义"], ["透纳《奴隶船》.png", "透纳", "奴隶船", "第12讲", "浪漫主义（英国）"], ["透纳《暴风雪：蒸汽船驶离港口》.png", "透纳", "暴风雪：蒸汽船驶离港口", "第12讲", "浪漫主义（英国）"], ["雅克·路易·大卫《拿破仑加冕》.png", "雅克·路易·大卫", "拿破仑加冕", "第12讲", "新古典主义"], ["雅克·路易·大卫《拿破仑在书房里》.png", "雅克·路易·大卫", "拿破仑在书房里", "第12讲", "新古典主义"], ["雅克·路易·大卫《拿破仑翻越阿尔卑斯山》.png", "雅克·路易·大卫", "拿破仑翻越阿尔卑斯山", "第12讲", "新古典主义"], ["雅克·路易·大卫《萨宾妇女止战》.png", "雅克·路易·大卫", "萨宾妇女止战", "第12讲", "新古典主义"], ["雅克·路易·大卫《贺拉斯三兄弟之盟》.png", "雅克·路易·大卫", "贺拉斯三兄弟之盟", "第12讲", "新古典主义"], ["雅克·路易·大卫《马拉之死》.png", "雅克·路易·大卫", "马拉之死", "第12讲", "新古典主义"], ["保罗·塞尚《“塞尚夫人“系列》.png", "保罗·塞尚", "“塞尚夫人“系列", "第13讲", "后印象派"], ["保罗·塞尚《圣维克多山》.png", "保罗·塞尚", "圣维克多山", "第13讲", "后印象派"], ["保罗·塞尚《圣维克多山》（1）.png", "保罗·塞尚", "圣维克多山", "第13讲", "后印象派"], ["保罗·塞尚《玩牌者》.png", "保罗·塞尚", "玩牌者", "第13讲", "后印象派"], ["保罗·塞尚《自画像》.png", "保罗·塞尚", "自画像", "第13讲", "后印象派"], ["保罗·高更《我们从哪儿来？我们是谁？我们要到哪儿去？》.png", "保罗·高更", "我们从哪儿来？我们是谁？我们要到哪儿去？", "第13讲", "后印象派"], ["保罗·高更《永不再来，哦，塔希提》.png", "保罗·高更", "永不再来，哦，塔希提", "第13讲", "后印象派"], ["保罗·高更《画向日葵的梵高》.png", "保罗·高更", "画向日葵的梵高", "第13讲", "后印象派"], ["保罗·高更《自画像》.png", "保罗·高更", "自画像", "第13讲", "后印象派"], ["卡内巴尔《维纳斯的诞生》.png", "卡内巴尔", "维纳斯的诞生", "第13讲", "学院派（沙龙）"], ["卡米尔·毕沙罗《蒙马特大街》.png", "卡米尔·毕沙罗", "蒙马特大街", "第13讲", "印象派"], ["古斯塔夫·莫罗《俄耳甫斯之死》.png", "古斯塔夫·莫罗", "俄耳甫斯之死", "第13讲", "象征主义"], ["古斯塔夫·莫罗《朱庇特和塞默勒or酒神的诞生》.png", "古斯塔夫·莫罗", "朱庇特和塞默勒or酒神的诞生", "第13讲", "象征主义"], ["埃德加·德加《芭蕾排练》.png", "埃德加·德加", "芭蕾排练", "第13讲", "印象派"], ["库尔贝《奥尔南的葬礼》.png", "库尔贝", "奥尔南的葬礼", "第13讲", "现实主义"], ["库尔贝《画家的画室：一个概况我从1848-1855年七年艺术家生涯的真实寓言》.png", "库尔贝", "画家的画室：一个概况我从1848-1855年七年艺术家生涯的真实寓言", "第13讲", "现实主义"], ["库尔贝《碎石工人》.png", "库尔贝", "碎石工人", "第13讲", "现实主义"], ["文森特·梵高《“夜行”系列》.png", "文森特·梵高", "“夜行”系列", "第13讲", "后印象派"], ["文森特·梵高《“浮世绘”系列》.png", "文森特·梵高", "“浮世绘”系列", "第13讲", "后印象派"], ["文森特·梵高《“邮递员鲁林肖像”系列》.png", "文森特·梵高", "“邮递员鲁林肖像”系列", "第13讲", "后印象派"], ["文森特·梵高《”鞋“系列》.png", "文森特·梵高", "”鞋“系列", "第13讲", "后印象派"], ["文森特·梵高《卧室》.png", "文森特·梵高", "卧室", "第13讲", "后印象派"], ["文森特·梵高《吃土豆的人》.png", "文森特·梵高", "吃土豆的人", "第13讲", "后印象派"], ["文森特·梵高《唐吉老爹像》.png", "文森特·梵高", "唐吉老爹像", "第13讲", "后印象派"], ["文森特·梵高《星夜》.png", "文森特·梵高", "星夜", "第13讲", "后印象派"], ["文森特·梵高《梵高的椅子》.png", "文森特·梵高", "梵高的椅子", "第13讲", "后印象派"], ["文森特·梵高《盛开的杏树》.png", "文森特·梵高", "盛开的杏树", "第13讲", "后印象派"], ["文森特·梵高《自画像》.png", "文森特·梵高", "自画像", "第13讲", "后印象派"], ["文森特·梵高《静物：12朵向日葵和花瓶》.png", "文森特·梵高", "静物：12朵向日葵和花瓶", "第13讲", "后印象派"], ["文森特·梵高《高更的椅子》.png", "文森特·梵高", "高更的椅子", "第13讲", "后印象派"], ["梵高《有乌鸦的麦田》.png", "梵高", "有乌鸦的麦田", "第13讲", "后印象派"], ["米勒《拾穗者》.png", "米勒", "拾穗者", "第13讲", "现实主义"], ["米勒《晚祷》.png", "米勒", "晚祷", "第13讲", "现实主义"], ["纳达尔《德拉克洛瓦肖像照》.png", "纳达尔", "德拉克洛瓦肖像照", "第13讲", "摄影（印象派）"], ["莫奈《印象·日出》.png", "莫奈", "印象·日出", "第13讲", "印象派"], ["莫奈《圣拉扎尔火车站》.png", "莫奈", "圣拉扎尔火车站", "第13讲", "印象派"], ["莫奈《圣拉扎尔火车站》（1）.png", "莫奈", "圣拉扎尔火车站", "第13讲", "印象派"], ["莫奈《撑阳伞的女人》.png", "莫奈", "撑阳伞的女人", "第13讲", "印象派"], ["莫奈《睡莲》.png", "莫奈", "睡莲", "第13讲", "印象派"], ["莫奈《雾中的维特尼》.png", "莫奈", "雾中的维特尼", "第13讲", "印象派"], ["莫奈《鲁昂大教堂》.png", "莫奈", "鲁昂大教堂", "第13讲", "印象派"], ["詹姆斯·麦克尼尔·惠斯勒《黑与金的小夜曲：散落的烟火》.png", "詹姆斯·麦克尼尔·惠斯勒", "黑与金的小夜曲：散落的烟火", "第13讲", "印象派（唯美主义）"], ["雷诺阿《红磨坊街的舞会》.png", "雷诺阿", "红磨坊街的舞会", "第13讲", "印象派"], ["马奈《吹笛子的男孩》.png", "马奈", "吹笛子的男孩", "第13讲", "印象派"], ["马奈《奥林匹亚》.png", "马奈", "奥林匹亚", "第13讲", "印象派"], ["马奈《左拉像》.png", "马奈", "左拉像", "第13讲", "印象派"], ["马奈《草地上的午餐》.png", "马奈", "草地上的午餐", "第13讲", "印象派"], ["乔治·布拉克《埃斯塔克的房屋》.png", "乔治·布拉克", "埃斯塔克的房屋", "第14讲", "立体主义"], ["乔治·布拉克《弹吉他的男子》.png", "乔治·布拉克", "弹吉他的男子", "第14讲", "立体主义"], ["乔治·布拉克《瓶子、报纸、烟斗和玻璃杯》.png", "乔治·布拉克", "瓶子、报纸、烟斗和玻璃杯", "第14讲", "立体主义"], ["乔治·贝洛斯《悬崖居民》.png", "乔治·贝洛斯", "悬崖居民", "第14讲", "美国现实主义（垃圾箱画派）"], ["亚历山大·罗德琴科《海报宣传画》.png", "亚历山大·罗德琴科", "海报宣传画", "第14讲", "构成主义（生产主义）"], ["亨利·马蒂斯《戴帽子的女人》.png", "亨利·马蒂斯", "戴帽子的女人", "第14讲", "野兽派"], ["亨利·马蒂斯《生之喜悦》.png", "亨利·马蒂斯", "生之喜悦", "第14讲", "野兽派"], ["亨利·马蒂斯《红房间》.png", "亨利·马蒂斯", "红房间", "第14讲", "野兽派"], ["亨利·马蒂斯《罗马尼亚人的上衣》.png", "亨利·马蒂斯", "罗马尼亚人的上衣", "第14讲", "野兽派"], ["亨利·马蒂斯《舞蹈》.png", "亨利·马蒂斯", "舞蹈", "第14讲", "野兽派"], ["勒·柯布西耶《垂直静物》.png", "勒·柯布西耶", "垂直静物", "第14讲", "纯粹主义（建筑）"], ["勒·柯布西耶《萨伏伊别墅》.png", "勒·柯布西耶", "萨伏伊别墅", "第14讲", "纯粹主义（建筑）"], ["古斯塔夫·克里姆特《吻》.png", "古斯塔夫·克里姆特", "吻", "第14讲", "维也纳分离派"], ["古斯塔夫·克里姆特《女人的三个阶段》.png", "古斯塔夫·克里姆特", "女人的三个阶段", "第14讲", "维也纳分离派"], ["基希纳《德累斯顿的街道》.png", "基希纳", "德累斯顿的街道", "第14讲", "表现主义（桥社）"], ["基诺·塞维里尼《武装的火车》.png", "基诺·塞维里尼", "武装的火车", "第14讲", "未来主义"], ["奥托·迪克斯《战争》.png", "奥托·迪克斯", "战争", "第14讲", "新客观（表现主义）"], ["安德烈·德兰《舞蹈》.png", "安德烈·德兰", "舞蹈", "第14讲", "野兽派"], ["席勒《死神和少女》.png", "席勒", "死神和少女", "第14讲", "表现主义"], ["康定斯基《即兴27号（爱之园II）》.png", "康定斯基", "即兴27号（爱之园II）", "第14讲", "蓝骑士（抽象）"], ["康定斯基《有工厂烟囱的风景》.png", "康定斯基", "有工厂烟囱的风景", "第14讲", "蓝骑士（抽象）"], ["康定斯基《蓝色的山》.png", "康定斯基", "蓝色的山", "第14讲", "蓝骑士（抽象）"], ["弗拉基米尔·塔特林《第三国际纪念碑》.png", "弗拉基米尔·塔特林", "第三国际纪念碑", "第14讲", "构成主义"], ["弗拉基米尔·塔特林《角落反浮雕》.png", "弗拉基米尔·塔特林", "角落反浮雕", "第14讲", "构成主义"], ["弗朗兹·马克《动物的命运》.png", "弗朗兹·马克", "动物的命运", "第14讲", "蓝骑士（表现主义）"], ["弗朗兹·马克《蓝色的马I》.png", "弗朗兹·马克", "蓝色的马I", "第14讲", "蓝骑士（表现主义）"], ["斯蒂格利兹《奥基芙》.png", "斯蒂格利兹", "奥基芙", "第14讲", "美国现代艺术（摄影）"], ["斯蒂格利兹《第五大道》.png", "斯蒂格利兹", "第五大道", "第14讲", "美国现代艺术（摄影）"], ["斯蒂格利兹，杜尚《泉》.png", "斯蒂格利兹，杜尚", "泉", "第14讲", "达达主义"], ["李西斯基《列宁论坛》.png", "李西斯基", "列宁论坛", "第14讲", "构成主义"], ["李西斯基《建造者》.png", "李西斯基", "建造者", "第14讲", "构成主义"], ["杜尚《下楼梯的裸体2号》.png", "杜尚", "下楼梯的裸体2号", "第14讲", "达达主义"], ["格兰特·伍德《美国哥特式》.png", "格兰特·伍德", "美国哥特式", "第14讲", "美国地方主义"], ["毕加索《亚威农少女》.png", "毕加索", "亚威农少女", "第14讲", "立体主义"], ["毕加索《格尔尼卡》.png", "毕加索", "格尔尼卡", "第14讲", "立体主义"], ["毕加索《藤椅静物》.png", "毕加索", "藤椅静物", "第14讲", "立体主义"], ["爱德华·蒙克《呐喊》.png", "爱德华·蒙克", "呐喊", "第14讲", "表现主义"], ["爱德华·蒙克《青春期》.png", "爱德华·蒙克", "青春期", "第14讲", "表现主义"], ["爱德华·霍普《夜莺（夜游者）》.png", "爱德华·霍普", "夜莺（夜游者）", "第14讲", "美国现代艺术"], ["珂勒惠支《柏林纺织工人起义》.png", "珂勒惠支", "柏林纺织工人起义", "第14讲", "表现主义"], ["珂勒惠支《母与子》.png", "珂勒惠支", "母与子", "第14讲", "表现主义"], ["瓮伯托·波丘尼《城市崛起》.png", "瓮伯托·波丘尼", "城市崛起", "第14讲", "未来主义"], ["瓮伯托·波丘尼《弹性》.png", "瓮伯托·波丘尼", "弹性", "第14讲", "未来主义"], ["瓮伯托·波丘尼《空间中连续的独特的形》.png", "瓮伯托·波丘尼", "空间中连续的独特的形", "第14讲", "未来主义"], ["留博夫·波波娃《旅行者》.png", "留博夫·波波娃", "旅行者", "第14讲", "立体未来主义（至上主义）"], ["罗伯特·德劳内《战神广场：红塔》.png", "罗伯特·德劳内", "战神广场：红塔", "第14讲", "奥费主义（立体主义）"], ["费尔南德·莱热《城市》.png", "费尔南德·莱热", "城市", "第14讲", "立体主义"], ["费尔南德·莱热《建设者》.png", "费尔南德·莱热", "建设者", "第14讲", "立体主义"], ["贾柯莫·巴拉《链子上一条狗的动态》.png", "贾柯莫·巴拉", "链子上一条狗的动态", "第14讲", "未来主义"], ["马克思·贝尔曼《启程》.png", "马克思·贝尔曼", "启程", "第14讲", "新客观（表现主义）"], ["马克思·贝尔曼《鸟的地域》.png", "马克思·贝尔曼", "鸟的地域", "第14讲", "新客观（表现主义）"], ["马列维奇《至上主义》.png", "马列维奇", "至上主义", "第14讲", "至上主义"], ["马列维奇《至上主义构图：白上白》.png", "马列维奇", "至上主义构图：白上白", "第14讲", "至上主义"], ["马列维奇《黑色（至上主义）方块》.png", "马列维奇", "黑色（至上主义）方块", "第14讲", "至上主义"]];
 
-/* ================= 工具函数 ================= */
 function el(id){ return document.getElementById(id); }
-function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuffle(a){
-  for(let i=a.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [a[i],a[j]]=[a[j],a[i]];
-  }
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
   return a;
 }
-function parseName(file){
-  let name = file.replace(/\.(png|jpe?g|webp|gif|bmp|avif)$/i,'').trim();
-  // 去掉文件名末尾的重复标记，如 （1）(1)（2）
-  name = name.replace(/[（(]\s*\d+\s*[）)]\s*$/,'').trim();
-  const m = name.match(/^(.*?)《(.*)》$/);
-  if(m && m[1].trim()) return {author:m[1].trim(), title:m[2].trim()};
-  const sp = name.indexOf(' ');
-  if(sp > 0) return {author:name.slice(0,sp).trim(), title:name.slice(sp+1).trim()};
-  return {author:'', title:name};
+function lessonTitle(no){
+  for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i][0]===no) return no+' '+LESSONS[i][1]; }
+  return no;
 }
 function imgSrc(it){ return '画/' + encodeURIComponent(it.file); }
 
-/* ================= 状态 ================= */
-const STORAGE_KEY = 'art_review_status_v1';
+var STORAGE_KEY = 'art_review_status_v2';
 function loadStatus(){
-  try{ const raw = localStorage.getItem(STORAGE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  try{ var raw=localStorage.getItem(STORAGE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
   return {};
 }
-let status = loadStatus();
+var status = loadStatus();
 function saveStatus(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(status)); }catch(e){} }
 
-let mode = 'seq';
-let filter = 'all';
-let query = '';
-let view = 'quiz';
-let order = [];
-let idx = -1;
-let revealed = false;
+var mode='seq', filter='all', query='', view='quiz';
+var lessonFilter='all', schoolFilter='all';
+var order=[], idx=-1, revealed=false;
 
-const items = FILES.map(f => {
-  const p = parseName(f);
-  return { file:f, author:p.author, title:p.title, key:f };
+var items = DATA.map(function(d){
+  return { file:d[0], author:d[1], title:d[2], lessonNo:d[3], school:d[4], key:d[0] };
 });
 
-/* ================= 池与顺序 ================= */
+// 画派下拉选项（按课次首次出现顺序）
+var schoolList = [];
+(function(){
+  var seen={};
+  items.forEach(function(it){
+    var s=it.school||'未分类';
+    if(!seen[s]){ seen[s]=1; schoolList.push(s); }
+  });
+})();
+
+function buildSelects(){
+  var ls=el('lessonSel');
+  var html='<option value="all">全部课次</option>';
+  LESSONS.forEach(function(L){ html+='<option value="'+esc(L[0])+'">'+esc(L[0]+' '+L[1])+'</option>'; });
+  ls.innerHTML=html;
+
+  var ss=el('schoolSel');
+  var h2='<option value="all">全部画派</option>';
+  schoolList.forEach(function(s){ h2+='<option value="'+esc(s)+'">'+esc(s)+'</option>'; });
+  ss.innerHTML=h2;
+}
+
 function currentPool(){
-  return items.filter(it => {
-    if(filter === 'todo') return status[it.key] !== 'know';
-    if(filter === 'done') return status[it.key] === 'know';
+  return items.filter(function(it){
+    if(filter==='todo') return status[it.key]!=='know';
+    if(filter==='done') return status[it.key]==='know';
     return true;
-  }).filter(it => {
+  }).filter(function(it){
+    if(lessonFilter!=='all' && it.lessonNo!==lessonFilter) return false;
+    if(schoolFilter!=='all' && (it.school||'未分类')!==schoolFilter) return false;
+    return true;
+  }).filter(function(it){
     if(!query) return true;
-    const q = query.trim().toLowerCase();
-    return (it.author + it.title).toLowerCase().indexOf(q) !== -1;
+    var q=query.trim().toLowerCase();
+    return (it.author+it.title+it.school).toLowerCase().indexOf(q)!==-1;
   });
 }
 function buildOrder(){
-  const indices = currentPool().map(it => items.indexOf(it));
-  order = (mode === 'random') ? shuffle(indices) : indices;
-  if(order.length) idx = Math.min(Math.max(idx,0), order.length-1); else idx = -1;
+  var indices=currentPool().map(function(it){ return items.indexOf(it); });
+  order=(mode==='random')?shuffle(indices):indices;
+  if(order.length) idx=Math.min(Math.max(idx,0),order.length-1); else idx=-1;
 }
 function currentItem(){
-  return (order.length && idx >= 0 && idx < order.length) ? items[order[idx]] : null;
+  return (order.length && idx>=0 && idx<order.length)?items[order[idx]]:null;
 }
 
-/* ================= 渲染 ================= */
 function render(){
-  const it = currentItem();
+  var it=currentItem();
+  var know=0,dunno=0;
+  items.forEach(function(x){ if(status[x.key]==='know')know++; else if(status[x.key]==='dunno')dunno++; });
+  el('totalCount').textContent=items.length;
+  el('statKnow').textContent=know;
+  el('statDunno').textContent=dunno;
+  var pct=items.length?Math.round(know/items.length*100):0;
+  el('progressFill').style.width=pct+'%';
+  el('progressPct').textContent=pct+'% 已掌握';
 
-  let know=0, dunno=0;
-  items.forEach(x => { if(status[x.key]==='know') know++; else if(status[x.key]==='dunno') dunno++; });
-  el('totalCount').textContent = items.length;
-  el('statKnow').textContent = know;
-  el('statDunno').textContent = dunno;
-  const pct = items.length ? Math.round(know/items.length*100) : 0;
-  el('progressFill').style.width = pct + '%';
-  el('progressPct').textContent = pct + '% 已掌握';
+  el('counter').textContent=order.length?('第 '+(idx+1)+' / '+order.length+' 幅'):'无符合条件的作品';
 
-  el('counter').textContent = order.length ? ('第 ' + (idx+1) + ' / ' + order.length + ' 幅') : '无符合条件的作品';
-
-  const img = el('quizImg');
-  const hidden = el('answerHidden');
-  const shown = el('answerShown');
+  var img=el('quizImg'), hidden=el('answerHidden'), shown=el('answerShown');
+  var err=document.querySelector('#imgWrap .img-err'); if(err) err.remove();
 
   if(!it){
-    img.removeAttribute('src');
-    img.style.display = 'none';
-    hidden.hidden = false; shown.hidden = true;
-    return;
+    img.removeAttribute('src'); img.style.display='none';
+    hidden.hidden=false; shown.hidden=true; return;
   }
-  img.style.display = '';
-  img.src = imgSrc(it);
-  img.alt = '画作图片';
+  img.style.display='';
+  img.src=imgSrc(it); img.alt='画作图片';
 
   if(revealed){
-    hidden.hidden = true; shown.hidden = false;
-    el('answerAuthor').textContent = it.author;
-    el('answerTitle').textContent = '《' + it.title + '》';
+    hidden.hidden=true; shown.hidden=false;
+    el('answerAuthor').textContent=it.author;
+    el('answerTitle').textContent='《'+it.title+'》';
+    el('answerLesson').textContent=lessonTitle(it.lessonNo);
+    el('answerSchool').textContent=it.school||'—';
   } else {
-    hidden.hidden = false; shown.hidden = true;
+    hidden.hidden=false; shown.hidden=true;
   }
-  const st = status[it.key];
-  el('gradeKnow').classList.toggle('active', st === 'know');
-  el('gradeDunno').classList.toggle('active', st === 'dunno');
+  var st=status[it.key];
+  el('gradeKnow').classList.toggle('active', st==='know');
+  el('gradeDunno').classList.toggle('active', st==='dunno');
 
-  if(view === 'gallery') renderGallery();
+  if(view==='gallery') renderGallery();
 }
 function renderGallery(){
-  const grid = el('galleryGrid');
-  const pool = currentPool();
-  grid.innerHTML = '';
-  if(!pool.length){
-    grid.innerHTML = '<div class="empty">没有符合条件的作品</div>';
-    return;
-  }
-  pool.forEach(it => {
-    const st = status[it.key];
-    const card = document.createElement('div');
-    card.className = 'gcard';
-    card.innerHTML =
-      '<div class="gimg"><img loading="lazy" src="' + imgSrc(it) + '" alt="' + esc(it.title) + '"></div>' +
-      '<div class="gmeta"><div class="gtitle">' + esc(it.title) + '</div>' +
-      '<div class="gauthor">' + esc(it.author) + '</div></div>' +
-      '<span class="badge ' + (st==='know'?'b-know':st==='dunno'?'b-dunno':'') + '">' +
-      (st==='know'?'会了':st==='dunno'?'不会':'未标记') + '</span>';
-    card.addEventListener('click', () => jumpTo(it));
+  var grid=el('galleryGrid'), pool=currentPool();
+  grid.innerHTML='';
+  if(!pool.length){ grid.innerHTML='<div class="empty">没有符合条件的作品</div>'; return; }
+  pool.forEach(function(it){
+    var st=status[it.key];
+    var card=document.createElement('div');
+    card.className='gcard';
+    card.innerHTML=
+      '<div class="gimg"><img loading="lazy" src="'+imgSrc(it)+'" alt="'+esc(it.title)+'"></div>'+
+      '<div class="gmeta"><div class="gtitle">'+esc(it.title)+'</div>'+
+      '<div class="gauthor">'+esc(it.author)+'</div>'+
+      '<div class="gschool">'+esc(it.school||'')+'</div></div>'+
+      '<span class="badge '+(st==='know'?'b-know':st==='dunno'?'b-dunno':'')+'">'+
+      (st==='know'?'会了':st==='dunno'?'不会':'未标记')+'</span>';
+    card.addEventListener('click', function(){ jumpTo(it); });
     grid.appendChild(card);
   });
 }
 
-/* ================= 交互 ================= */
-function goNext(){ if(!order.length) return; revealed=false; idx=(idx+1)%order.length; render(); }
-function goPrev(){ if(!order.length) return; revealed=false; idx=(idx-1+order.length)%order.length; render(); }
+function goNext(){ if(!order.length)return; revealed=false; idx=(idx+1)%order.length; render(); }
+function goPrev(){ if(!order.length)return; revealed=false; idx=(idx-1+order.length)%order.length; render(); }
 function reveal(){ if(currentItem()){ revealed=true; render(); } }
 function grade(v){
-  const it = currentItem(); if(!it) return;
-  status[it.key] = v; saveStatus();
-  revealed = false;
-  if(order.length){ idx = (idx+1) % order.length; }
+  var it=currentItem(); if(!it)return;
+  status[it.key]=v; saveStatus(); revealed=false;
+  if(order.length) idx=(idx+1)%order.length;
   render();
 }
 function jumpTo(it){
-  let pool = currentPool();
-  if(pool.indexOf(it) === -1){ filter='all'; query=''; el('searchInput').value=''; syncFilterUI(); }
+  var pool=currentPool();
+  if(pool.indexOf(it)===-1){ filter='all'; lessonFilter='all'; schoolFilter='all'; query=''; el('searchInput').value=''; el('lessonSel').value='all'; el('schoolSel').value='all'; syncFilterUI(); }
   buildOrder();
-  const pos = order.indexOf(items.indexOf(it));
-  idx = pos >= 0 ? pos : 0;
-  revealed = false;
-  switchView('quiz');
-  render();
+  var pos=order.indexOf(items.indexOf(it));
+  idx=pos>=0?pos:0; revealed=false; switchView('quiz'); render();
 }
 function resetProgress(){
-  if(confirm('确定清空所有复习进度（会了/不会标记）吗？')){
-    status = {}; saveStatus(); render();
-  }
+  if(confirm('确定清空所有复习进度（会了/不会标记）吗？')){ status={}; saveStatus(); render(); }
 }
 function switchView(v){
-  view = v;
-  el('quizView').hidden = (v !== 'quiz');
-  el('galleryView').hidden = (v !== 'gallery');
-  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  if(v === 'gallery') renderGallery();
+  view=v;
+  el('quizView').hidden=(v!=='quiz'); el('galleryView').hidden=(v!=='gallery');
+  document.querySelectorAll('#viewSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  if(v==='gallery') renderGallery();
 }
 function syncFilterUI(){
-  document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b.dataset.filter === filter));
-  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  document.querySelectorAll('#filterSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.filter===filter); });
+  document.querySelectorAll('#modeSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.mode===mode); });
 }
 
-/* ================= 事件绑定 ================= */
 el('revealBtn').addEventListener('click', reveal);
 el('imgWrap').addEventListener('click', reveal);
 el('prevBtn').addEventListener('click', goPrev);
 el('nextBtn').addEventListener('click', goNext);
-el('gradeKnow').addEventListener('click', () => grade('know'));
-el('gradeDunno').addEventListener('click', () => grade('dunno'));
+el('gradeKnow').addEventListener('click', function(){ grade('know'); });
+el('gradeDunno').addEventListener('click', function(){ grade('dunno'); });
 el('resetBtn').addEventListener('click', resetProgress);
 
-el('searchInput').addEventListener('input', e => {
-  query = e.target.value; idx = 0; buildOrder(); render();
-});
+el('searchInput').addEventListener('input', function(e){ query=e.target.value; idx=0; buildOrder(); render(); });
+el('lessonSel').addEventListener('change', function(e){ lessonFilter=e.target.value; idx=0; buildOrder(); render(); });
+el('schoolSel').addEventListener('change', function(e){ schoolFilter=e.target.value; idx=0; buildOrder(); render(); });
 
-document.querySelectorAll('#modeSeg button').forEach(b => b.addEventListener('click', () => {
-  mode = b.dataset.mode; idx = 0; syncFilterUI(); buildOrder(); render();
-}));
-document.querySelectorAll('#filterSeg button').forEach(b => b.addEventListener('click', () => {
-  filter = b.dataset.filter; idx = 0; syncFilterUI(); buildOrder(); render();
-}));
-document.querySelectorAll('#viewSeg button').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+document.querySelectorAll('#modeSeg button').forEach(function(b){ b.addEventListener('click', function(){ mode=b.dataset.mode; idx=0; syncFilterUI(); buildOrder(); render(); }); });
+document.querySelectorAll('#filterSeg button').forEach(function(b){ b.addEventListener('click', function(){ filter=b.dataset.filter; idx=0; syncFilterUI(); buildOrder(); render(); }); });
+document.querySelectorAll('#viewSeg button').forEach(function(b){ b.addEventListener('click', function(){ switchView(b.dataset.view); }); });
 
 el('quizImg').addEventListener('error', function(){
-  const it = currentItem();
-  this.style.display = 'none';
-  let err = this.parentElement.querySelector('.img-err');
-  if(!err){ err = document.createElement('div'); err.className = 'img-err'; this.parentElement.appendChild(err); }
-  err.textContent = '图片未找到：' + (it ? it.file : '');
+  var it=currentItem();
+  this.style.display='none';
+  var err=document.createElement('div'); err.className='img-err';
+  err.textContent='图片未找到：'+(it?it.file:'');
+  this.parentElement.appendChild(err);
 });
 
-document.addEventListener('keydown', e => {
-  if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-  if(e.key === 'ArrowRight'){ e.preventDefault(); goNext(); }
-  else if(e.key === 'ArrowLeft'){ e.preventDefault(); goPrev(); }
-  else if(e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); reveal(); }
-  else if(e.key === '1'){ if(revealed) grade('know'); }
-  else if(e.key === '2'){ if(revealed) grade('dunno'); }
+document.addEventListener('keydown', function(e){
+  if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); goNext(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); goPrev(); }
+  else if(e.key===' '||e.key==='Spacebar'){ e.preventDefault(); reveal(); }
+  else if(e.key==='1'){ if(revealed) grade('know'); }
+  else if(e.key==='2'){ if(revealed) grade('dunno'); }
 });
 
-/* ================= 启动 ================= */
+buildSelects();
 buildOrder();
 render();
 </script>
