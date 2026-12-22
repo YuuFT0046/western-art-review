@@ -92,11 +92,13 @@
   }
   details.lessonprog summary:hover{color:var(--bronze)}
   .lprog{display:flex;flex-direction:column;gap:6px;padding:10px 4px 4px}
-  .lrow{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:12px}
+  .lrow{display:grid;grid-template-columns:140px 1fr 58px 34px;gap:8px;align-items:center;font-size:12px}
   .lrow .ln{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lrow .lb{height:6px;background:var(--bar-bg);border-radius:99px;overflow:hidden}
   .lrow .lb i{display:block;height:100%;background:linear-gradient(90deg,var(--bronze),#c99c5d);border-radius:99px}
   .lrow .lp{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .lrow .lreset{border:none;background:transparent;cursor:pointer;color:var(--muted);font-size:14px;line-height:1;padding:4px 6px;border-radius:6px;font-family:inherit;transition:.15s}
+  .lrow .lreset:hover{color:var(--red);background:var(--red-bg)}
 
   .toolbar{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin:6px 0 10px}
   .toolbar2{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin:0 0 18px}
@@ -241,7 +243,7 @@
     .img-wrap{min-height:220px}
     select{max-width:100%}
     .options{grid-template-columns:1fr}
-    .lrow{grid-template-columns:110px 1fr 56px}
+    .lrow{grid-template-columns:92px 1fr 46px 30px}
   }
 </style>
 </head>
@@ -258,8 +260,8 @@
     </div>
     <div class="bar"><i id="progressFill"></i></div>
     <div class="pct" id="progressPct">0% 已掌握</div>
-    <details class="lessonprog" id="lessonProg">
-      <summary>按课次查看掌握度 ▾</summary>
+    <details class="lessonprog" id="lessonProg" open>
+      <summary>每课进度（点击可折叠）</summary>
       <div class="lprog" id="lprogList"></div>
     </details>
   </header>
@@ -402,7 +404,7 @@ const DATA = [["乔托《哀悼基督》.png", "乔托", "哀悼基督", "第3�
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
-function lessonTitle(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i][0]===no) return '第'+no+'讲 '+LESSONS[i][1]; } return '第'+no+'讲'; }
+function lessonTitle(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i][0]===no) return no+' '+LESSONS[i][1]; } return no; }
 function baseName(f){ return f.replace(/\.(png|jpg|jpeg|webp|gif)$/i,''); }
 function imgSrc(it, size){ return (size==='thumb'?'thumb/':'img/') + baseName(it.file) + '.jpg'; }
 
@@ -428,7 +430,7 @@ var schoolList = [];
 function buildSelects(){
   var ls=el('lessonSel');
   var html='<option value="all">全部课次</option>';
-  LESSONS.forEach(function(L){ html+='<option value="'+esc(L[0])+'">'+esc('第'+L[0]+'讲 '+L[1])+'</option>'; });
+  LESSONS.forEach(function(L){ html+='<option value="'+esc(L[0])+'">'+esc(L[0]+' '+L[1])+'</option>'; });
   ls.innerHTML=html;
   var ss=el('schoolSel');
   var h2='<option value="all">全部画派</option>';
@@ -479,9 +481,10 @@ function renderLessonProg(){
   LESSONS.forEach(function(L){
     var m=map[L[0]]; if(!m || !m.total) return;
     var p=Math.round(m.know/m.total*100);
-    html+='<div class="lrow"><span class="ln">第'+L[0]+'讲 '+esc(L[1])+'</span>'+
+    html+='<div class="lrow"><span class="ln">'+esc(L[0])+' '+esc(L[1])+'</span>'+
       '<span class="lb"><i style="width:'+p+'%"></i></span>'+
-      '<span class="lp">'+m.know+'/'+m.total+'</span></div>';
+      '<span class="lp">'+m.know+'/'+m.total+'</span>'+
+      '<button class="lreset" data-lesson="'+L[0]+'" title="重置本课进度">↺</button></div>';
   });
   el('lprogList').innerHTML=html||'<div class="empty" style="padding:10px">暂无数据</div>';
 }
@@ -644,6 +647,11 @@ function jumpTo(it){
 function resetProgress(){
   if(confirm('确定清空所有复习进度（会了/不会/错题标记）吗？')){ marks={}; saveMarks(); render(); }
 }
+function resetLesson(no){
+  if(!confirm('确定清空「'+no+'」的复习进度吗？')) return;
+  items.forEach(function(it){ if(String(it.lessonNo)===String(no)) delete marks[it.key]; });
+  saveMarks(); render();
+}
 function switchView(v){
   view=v;
   ['quizView','testView','spellView','galleryView'].forEach(function(id){ el(id).hidden=(id!==v+'View'); });
@@ -676,6 +684,10 @@ el('nextBtn').addEventListener('click', goNext);
 el('gradeKnow').addEventListener('click', function(){ grade('know'); });
 el('gradeDunno').addEventListener('click', function(){ grade('dunno'); });
 el('resetBtn').addEventListener('click', resetProgress);
+el('lprogList').addEventListener('click', function(e){
+  var b=e.target.closest('.lreset'); if(!b) return;
+  resetLesson(b.dataset.lesson);
+});
 el('themeBtn').addEventListener('click', function(){ applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); });
 
 el('testPrev').addEventListener('click', goPrev);
