@@ -406,11 +406,11 @@ function lessonTitle(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i][0]===
 function baseName(f){ return f.replace(/\.(png|jpg|jpeg|webp|gif)$/i,''); }
 function imgSrc(it, size){ return (size==='thumb'?'thumb/':'img/') + baseName(it.file) + '.jpg'; }
 
-var STORAGE_KEY = 'art_review_status_v2';
+var STORAGE_KEY = 'art_review_marks_v3';
 var THEME_KEY = 'art_review_theme';
-function loadStatus(){ try{ var raw=localStorage.getItem(STORAGE_KEY); if(raw) return JSON.parse(raw); }catch(e){} return {}; }
-var status = loadStatus();
-function saveStatus(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(status)); }catch(e){} }
+function loadMarks(){ try{ var raw=localStorage.getItem(STORAGE_KEY); if(raw){ var v=JSON.parse(raw); if(v && typeof v==='object' && !Array.isArray(v)) return v; } }catch(e){} return {}; }
+var marks = loadMarks();
+function saveMarks(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(marks)); }catch(e){} }
 
 var mode='seq', filter='all', query='', view='quiz';
 var lessonFilter='all', schoolFilter='all';
@@ -438,9 +438,9 @@ function buildSelects(){
 
 function currentPool(){
   return items.filter(function(it){
-    if(filter==='todo') return status[it.key]!=='know';
-    if(filter==='done') return status[it.key]==='know';
-    if(filter==='wrong') return status[it.key]==='dunno';
+    if(filter==='todo') return marks[it.key]!=='know';
+    if(filter==='done') return marks[it.key]==='know';
+    if(filter==='wrong') return marks[it.key]==='dunno';
     return true;
   }).filter(function(it){
     if(lessonFilter!=='all' && String(it.lessonNo)!==String(lessonFilter)) return false;
@@ -461,7 +461,7 @@ function currentItem(){ return (order.length && idx>=0 && idx<order.length)?item
 
 function updateStats(){
   var know=0,dunno=0;
-  items.forEach(function(x){ if(status[x.key]==='know')know++; else if(status[x.key]==='dunno')dunno++; });
+  items.forEach(function(x){ if(marks[x.key]==='know')know++; else if(marks[x.key]==='dunno')dunno++; });
   el('totalCount').textContent=items.length;
   el('statKnow').textContent=know;
   el('statDunno').textContent=dunno;
@@ -474,7 +474,7 @@ function updateStats(){
 function renderLessonProg(){
   var map={};
   LESSONS.forEach(function(L){ map[L[0]]={title:L[1],know:0,total:0}; });
-  items.forEach(function(x){ var m=map[x.lessonNo]; if(m){ m.total++; if(status[x.key]==='know') m.know++; } });
+  items.forEach(function(x){ var m=map[x.lessonNo]; if(m){ m.total++; if(marks[x.key]==='know') m.know++; } });
   var html='';
   LESSONS.forEach(function(L){
     var m=map[L[0]]; if(!m || !m.total) return;
@@ -514,7 +514,7 @@ function renderQuiz(it){
     el('answerLesson').textContent=lessonTitle(it.lessonNo);
     el('answerSchool').textContent=it.school||'—';
   } else { hidden.hidden=false; shown.hidden=true; }
-  var st=status[it.key];
+  var st=marks[it.key];
   el('gradeKnow').classList.toggle('active', st==='know');
   el('gradeDunno').classList.toggle('active', st==='dunno');
 }
@@ -554,7 +554,7 @@ function answerTest(i){
     else b.classList.add('dim');
   });
   var ok=(i===correctIdx);
-  status[it.key]=ok?'know':'dunno'; saveStatus();
+  marks[it.key]=ok?'know':'dunno'; saveMarks();
   var fb=el('testFeedback');
   fb.className='feedback '+(ok?'ok':'no');
   fb.innerHTML=ok?('✓ 正确！'+esc(it.author)+'《'+esc(it.title)+'》')
@@ -589,7 +589,7 @@ function checkSpell(userChoice){
   var fb=el('spellFeedback');
   fb.className='feedback '+(ok?'ok':'no');
   if(ok){
-    status[it.key]='know'; saveStatus();
+    marks[it.key]='know'; saveMarks();
     fb.innerHTML='✓ 答对了！《'+esc(it.title)+'》';
     el('spellNext').style.display='';
   } else {
@@ -600,7 +600,7 @@ function checkSpell(userChoice){
 }
 function spellResolve(v){
   var it=currentItem(); if(!it) return;
-  status[it.key]=v; saveStatus(); updateStats();
+  marks[it.key]=v; saveMarks(); updateStats();
   el('spellOverride').style.display='none';
   el('spellNext').style.display='';
 }
@@ -611,7 +611,7 @@ function renderGallery(){
   grid.innerHTML='';
   if(!pool.length){ grid.innerHTML='<div class="empty" style="grid-column:1/-1">没有符合条件的作品</div>'; return; }
   pool.forEach(function(it){
-    var st=status[it.key];
+    var st=marks[it.key];
     var card=document.createElement('div'); card.className='gcard';
     card.innerHTML='<div class="gimg"><img loading="lazy" src="'+imgSrc(it,'thumb')+'" alt="'+esc(it.title)+'"></div>'+
       '<div class="gmeta"><div class="gtitle">'+esc(it.title)+'</div>'+
@@ -630,7 +630,7 @@ function goPrev(){ if(!order.length)return; revealed=false; idx=(idx-1+order.len
 function reveal(){ if(currentItem() && view==='quiz'){ revealed=true; render(); } }
 function grade(v){
   var it=currentItem(); if(!it)return;
-  status[it.key]=v; saveStatus(); revealed=false;
+  marks[it.key]=v; saveMarks(); revealed=false;
   if(order.length) idx=(idx+1)%order.length;
   render();
 }
@@ -642,7 +642,7 @@ function jumpTo(it){
   idx=pos>=0?pos:0; revealed=false; switchView('quiz'); render();
 }
 function resetProgress(){
-  if(confirm('确定清空所有复习进度（会了/不会/错题标记）吗？')){ status={}; saveStatus(); render(); }
+  if(confirm('确定清空所有复习进度（会了/不会/错题标记）吗？')){ marks={}; saveMarks(); render(); }
 }
 function switchView(v){
   view=v;
@@ -679,7 +679,7 @@ el('resetBtn').addEventListener('click', resetProgress);
 el('themeBtn').addEventListener('click', function(){ applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); });
 
 el('testPrev').addEventListener('click', goPrev);
-el('testSkip').addEventListener('click', function(){ if(currentItem()){ status[currentItem().key]=status[currentItem().key]||'dunno'; saveStatus(); goNext(); } });
+el('testSkip').addEventListener('click', function(){ if(currentItem()){ marks[currentItem().key]=marks[currentItem().key]||'dunno'; saveMarks(); goNext(); } });
 el('testNext').addEventListener('click', goNext);
 
 el('spellPrev').addEventListener('click', goPrev);
