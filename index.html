@@ -230,6 +230,7 @@
   footer kbd{background:var(--kbd);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:inherit;font-size:11px}
 
   .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:100;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+  .lightbox[hidden]{display:none!important}
   .lightbox img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:6px}
   .lightbox .lb-close{position:absolute;top:16px;right:24px;color:#fff;font-size:34px;cursor:pointer;background:none;border:none;line-height:1}
   .lightbox .lb-cap{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#e6dcc8;font-size:14px}
@@ -403,7 +404,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function lessonTitle(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i][0]===no) return '第'+no+'讲 '+LESSONS[i][1]; } return '第'+no+'讲'; }
 function baseName(f){ return f.replace(/\.(png|jpg|jpeg|webp|gif)$/i,''); }
-function imgSrc(it, size){ return (size==='thumb'?'thumb/':'img/') + encodeURIComponent(baseName(it.file)) + '.jpg'; }
+function imgSrc(it, size){ return (size==='thumb'?'thumb/':'img/') + baseName(it.file) + '.jpg'; }
 
 var STORAGE_KEY = 'art_review_status_v2';
 var THEME_KEY = 'art_review_theme';
